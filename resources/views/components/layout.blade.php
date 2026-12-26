@@ -16,6 +16,10 @@
             @auth
                 <a href="{{ route('dashboard') }}">Dashboard</a>
 
+                @if (auth()->user()->hasRole(App\Enums\Role::Admin))
+                    <a href="{{ route('admin.users.index') }}">Users</a>
+                @endif
+
                 <form method="POST" action="{{ route('logout') }}" class="ml-auto">
                     @csrf
                     <button type="submit">Log out</button>
