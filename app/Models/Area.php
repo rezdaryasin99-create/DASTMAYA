@@ -29,4 +29,8 @@ class Area extends Model
         return $this->hasMany(Property::class);
     }
 
+    public function buyerRequests(): HasMany
+    {
+        return $this->hasMany(BuyerRequest::class);
+    }
 }

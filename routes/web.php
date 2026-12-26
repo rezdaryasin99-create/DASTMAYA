@@ -43,6 +43,14 @@ Route::middleware(['auth', 'role:agent,admin'])
             ->name('properties.status');
         Route::delete('/property-images/{propertyImage}', [Agent\PropertyImageController::class, 'destroy'])
             ->name('property-images.destroy');
+
+        Route::resource('buyer-requests', Agent\BuyerRequestController::class)
+            ->only(['index', 'create', 'store', 'show', 'destroy'])
+            ->parameters(['buyer-requests' => 'buyerRequest']);
+        Route::get('/properties/{property}/matches', Agent\PropertyMatchController::class)
+            ->name('properties.matches');
+        Route::patch('/buyer-requests/{buyerRequest}/told/{property}', Agent\BuyerToldController::class)
+            ->name('buyer-requests.told');
     });
 
 // Pages for the admin only

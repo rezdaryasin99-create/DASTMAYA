@@ -25,6 +25,7 @@
                 <div class="mx-auto flex max-w-6xl gap-6 px-4 py-3 whitespace-nowrap">
                     <x-office-link route="dashboard">{{ __('Today') }}</x-office-link>
                     <x-office-link route="agent.properties.index">{{ __('Property board') }}</x-office-link>
+                    <x-office-link route="agent.buyer-requests.index">{{ __('Buyers') }}</x-office-link>
                     <x-office-link route="agent.owners.index">{{ __('Owners') }}</x-office-link>
 
                     @if (auth()->user()->hasRole(App\Enums\Role::Admin))

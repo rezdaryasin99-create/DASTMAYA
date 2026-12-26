@@ -10,6 +10,7 @@ use App\Models\Area;
 use App\Models\Feature;
 use App\Models\Owner;
 use App\Models\Property;
+use App\Services\BuyerMatcher;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -25,6 +26,7 @@ class PropertyController extends Controller
         $properties = Property::query()
             ->when($user->hasRole(Role::Agent), fn ($query) => $query->where('agent_id', $user->id))
             ->with('area', 'owner')
+            ->withCount(['buyerRequests' => fn ($query) => $query->where('buyer_requests.status', 'active')])
             ->latest('id')
             ->get()
             ->groupBy('status');
@@ -42,12 +44,13 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function store(StorePropertyRequest $request): RedirectResponse
+    public function store(StorePropertyRequest $request, BuyerMatcher $matcher): RedirectResponse
     {
         $data = $request->validated();
         $property = $request->user()->properties()->create(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
         $this->savePhotos($request, $property);
+        $matcher->matchProperty($property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
@@ -59,22 +62,24 @@ class PropertyController extends Controller
         return view('agent.properties.edit', ['property' => $property, ...$this->lists()]);
     }
 
-    public function update(UpdatePropertyRequest $request, Property $property): RedirectResponse
+    public function update(UpdatePropertyRequest $request, Property $property, BuyerMatcher $matcher): RedirectResponse
     {
         $data = $request->validated();
         $property->update(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
         $this->savePhotos($request, $property);
+        $matcher->matchProperty($property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
 
     /** Nothing is really deleted. An archived property keeps its history. */
-    public function destroy(Property $property): RedirectResponse
+    public function destroy(Property $property, BuyerMatcher $matcher): RedirectResponse
     {
         Gate::authorize('delete', $property);
 
         $property->update(['status' => 'archived']);
+        $matcher->matchProperty($property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property archived.'));
     }

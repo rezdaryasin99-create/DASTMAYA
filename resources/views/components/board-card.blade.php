@@ -19,6 +19,7 @@
             <x-status-button :property="$property" status="available">{{ __('Put on website') }}</x-status-button>
         @elseif ($property->status === 'available')
             <x-status-button :property="$property" status="sold">{{ __('Mark as sold') }}</x-status-button>
+            <a href="{{ route('agent.properties.matches', $property) }}" class="btn-quiet">{{ __('Buyers: :count', ['count' => $property->buyer_requests_count]) }}</a>
         @elseif ($property->status === 'archived')
             <x-status-button :property="$property" status="offered">{{ __('Bring back') }}</x-status-button>
         @endif

@@ -26,7 +26,7 @@ class AreaController extends Controller
 
     public function destroy(Area $area): RedirectResponse
     {
-        if ($area->properties()->exists()) {
+        if ($area->properties()->exists() || $area->buyerRequests()->exists()) {
             return back()->withErrors(['area' => __(':area is in use, so it cannot be deleted.', ['area' => $area->label()])]);
         }
 

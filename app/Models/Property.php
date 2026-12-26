@@ -52,6 +52,11 @@ class Property extends Model
         return $this->hasMany(PropertyImage::class);
     }
 
+    public function buyerRequests(): BelongsToMany
+    {
+        return $this->belongsToMany(BuyerRequest::class)->withPivot('notified_at');
+    }
+
     /** For example "Land in Gulan", in the language of the page. */
     public function title(): string
     {
@@ -79,5 +84,16 @@ class Property extends Model
             ->when($filters['area_id'] ?? null, fn ($query, $area) => $query->where('area_id', $area))
             ->when($filters['min_size_m2'] ?? null, fn ($query, $size) => $query->where('size_m2', '>=', $size))
             ->when($filters['max_price'] ?? null, fn ($query, $max) => $query->where('price', '<=', $max));
+    }
+
+    /** Which properties fit this buyer? */
+    public function scopeMatching(Builder $query, BuyerRequest $buyerRequest): void
+    {
+        $query
+            ->where('status', 'available')
+            ->where('type', $buyerRequest->type)
+            ->when($buyerRequest->area_id, fn ($query, $area) => $query->where('area_id', $area))
+            ->when($buyerRequest->min_size_m2, fn ($query, $size) => $query->where('size_m2', '>=', $size))
+            ->when($buyerRequest->max_price, fn ($query, $max) => $query->where('price', '<=', $max));
     }
 }
