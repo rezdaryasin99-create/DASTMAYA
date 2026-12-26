@@ -53,6 +53,11 @@ class BuyerRequest extends Model
         return $wish;
     }
 
+    public function telegramLink(): string
+    {
+        return 'https://t.me/'.config('services.telegram.username').'?start='.$this->telegram_token;
+    }
+
     /** Which buyers want this property? */
     public function scopeMatching(Builder $query, Property $property): void
     {

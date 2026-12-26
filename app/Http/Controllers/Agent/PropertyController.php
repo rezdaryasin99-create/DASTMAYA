@@ -11,6 +11,7 @@ use App\Models\Feature;
 use App\Models\Owner;
 use App\Models\Property;
 use App\Services\BuyerMatcher;
+use App\Services\TelegramAlerts;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -44,13 +45,14 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function store(StorePropertyRequest $request, BuyerMatcher $matcher): RedirectResponse
+    public function store(StorePropertyRequest $request, BuyerMatcher $matcher, TelegramAlerts $alerts): RedirectResponse
     {
         $data = $request->validated();
         $property = $request->user()->properties()->create(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
         $this->savePhotos($request, $property);
         $matcher->matchProperty($property);
+        $alerts->sendForProperty($property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
@@ -62,13 +64,14 @@ class PropertyController extends Controller
         return view('agent.properties.edit', ['property' => $property, ...$this->lists()]);
     }
 
-    public function update(UpdatePropertyRequest $request, Property $property, BuyerMatcher $matcher): RedirectResponse
+    public function update(UpdatePropertyRequest $request, Property $property, BuyerMatcher $matcher, TelegramAlerts $alerts): RedirectResponse
     {
         $data = $request->validated();
         $property->update(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
         $this->savePhotos($request, $property);
         $matcher->matchProperty($property);
+        $alerts->sendForProperty($property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
