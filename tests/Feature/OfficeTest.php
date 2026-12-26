@@ -101,6 +101,18 @@ class OfficeTest extends TestCase
         Storage::disk('public')->assertMissing($image->path);
     }
 
+    public function test_the_today_page_shows_old_offers_until_the_owner_answers(): void
+    {
+        $property = Property::factory()->create();
+        $property->checked_at = now()->subDays(31);
+        $property->save();
+
+        $this->actingAs($property->agent);
+        $this->get('/dashboard')->assertSee($property->owner->phone);
+        $this->patch("/agent/properties/{$property->id}/check");
+        $this->get('/dashboard')->assertDontSee($property->owner->phone);
+    }
+
     private function form(array $changes = []): array
     {
         return [

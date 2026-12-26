@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DASTPAK
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A website for DASTPAK, a real estate office at 32 Park, Erbil, that buys and sells land and houses. It is built with Laravel and Blade, in Kurdish (Sorani), English and Arabic.
 
-## About Laravel
+## The client and the problems
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Problem in the office | What the site does |
+| --- | --- |
+| A buyer asks for something that is not available. Weeks later it arrives, and nobody can tell the buyer. | Saves what the buyer wants and sends a Telegram message when a property fits. |
+| Every offer from an owner is a sticker, and there are too many stickers. | Shows every offer on one property board, with its owner and its status. |
+| People must visit the office to know what is for sale. | Everyone can search the available land and houses without an account. |
+| Many customers do not use websites often. | Uses big pictures, few and simple words, one question at a time and a call button. |
+| An old offer may already be sold somewhere else. | Reminds the office to ask the owner again after 30 days. |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Interview and feedback notes
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+(Write your real notes here.)
 
-## Learning Laravel
+## Setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+You need PHP 8.3 or newer, Composer, Node.js and MySQL.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+1. `git clone` this repository and open its folder.
+2. `composer install`
+3. `npm install`
+4. Copy `.env.example` to `.env`, and write your MySQL details in it.
+5. Make an empty MySQL database called `dastpak`.
+6. `php artisan key:generate`
+7. `php artisan migrate --seed`
+8. `php artisan storage:link`
+9. `npm run build`
+10. `php artisan serve`
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Optional lines in `.env`:
 
-## Agentic Development
+- `DASTPAK_CONTACT_NAME` and `DASTPAK_PHONE` show the office contact on every page.
+- `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME` come from @BotFather in Telegram. To connect buyers, keep `php artisan telegram:listen` running.
+- `DASTPAK_LANGUAGE` is the first language: `ckb` (Kurdish), `en` or `ar`. Without this line it is Kurdish.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Run the tests with `php artisan test`. They use a separate database in memory and never send a real message.
 
-```bash
-composer require laravel/boost --dev
+## Roles and demo accounts
 
-php artisan boost:install
+The password of every demo account is `password`.
+
+| Account | Role | Can do |
+| --- | --- | --- |
+| admin@example.com | Admin | Everything, also users and areas |
+| agent@example.com | Agent | Owners, buyers and their own properties |
+| customer@example.com | Customer | No office pages |
+| No account | Visitor | See available properties, save a request |
+
+The `role` middleware guards each group of pages. `PropertyPolicy` stops an agent from changing the property of another agent.
+
+## Database diagram (ERD)
+
+```mermaid
+erDiagram
+    USER ||--o{ PROPERTY : "looks after"
+    OWNER ||--o{ PROPERTY : offers
+    AREA ||--o{ PROPERTY : contains
+    AREA |o--o{ BUYER_REQUEST : "wanted in"
+    PROPERTY ||--o{ PROPERTY_IMAGE : has
+    PROPERTY }o--o{ FEATURE : feature_property
+    PROPERTY }o--o{ BUYER_REQUEST : "buyer_request_property (notified_at)"
+
+    USER { string name  string email  string phone  string role }
+    OWNER { string name  string phone }
+    AREA { string name  string name_ku  string name_ar }
+    FEATURE { string name }
+    PROPERTY_IMAGE { int property_id  string path }
+    PROPERTY { int agent_id  int area_id  int owner_id  string type  string address  int size_m2  int price  int bedrooms  int bathrooms  string status  datetime checked_at }
+    BUYER_REQUEST { string name  string phone  string type  int area_id  int min_size_m2  int max_price  string language  string status  string telegram_token  int telegram_chat_id }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Who built what
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+(Write the real names and parts here. The use of AI is in AI_LOG.md.)

@@ -2,12 +2,39 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Role;
+use App\Models\BuyerRequest;
+use App\Models\Property;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(Request $request): View
     {
-        return view('dashboard');
+        $user = $request->user();
+
+        if (! $user->hasRole(Role::Agent, Role::Admin)) {
+            return view('dashboard', ['isStaff' => false]);
+        }
+
+        // Matches where the property is on the site but the buyer was not told yet.
+        $notTold = fn ($query) => $query
+            ->where('properties.status', 'available')
+            ->whereNull('buyer_request_property.notified_at');
+
+        return view('dashboard', [
+            'isStaff' => true,
+            'buyersToCall' => BuyerRequest::where('status', 'active')
+                ->whereHas('properties', $notTold)
+                ->with(['properties' => $notTold])
+                ->get(),
+            'propertiesToCheck' => Property::whereIn('status', ['offered', 'available'])
+                ->where('checked_at', '<', now()->subDays(30))
+                ->when($user->hasRole(Role::Agent), fn ($query) => $query->where('agent_id', $user->id))
+                ->with('owner')
+                ->oldest('checked_at')
+                ->get(),
+        ]);
     }
 }

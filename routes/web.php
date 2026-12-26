@@ -50,6 +50,8 @@ Route::middleware(['auth', 'role:agent,admin'])
             ->name('properties.status');
         Route::delete('/property-images/{propertyImage}', [Agent\PropertyImageController::class, 'destroy'])
             ->name('property-images.destroy');
+        Route::patch('/properties/{property}/check', Agent\PropertyCheckController::class)
+            ->name('properties.check');
 
         Route::resource('buyer-requests', Agent\BuyerRequestController::class)
             ->only(['index', 'create', 'store', 'show', 'destroy'])
