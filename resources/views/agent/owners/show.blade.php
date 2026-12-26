@@ -2,6 +2,7 @@
     <div class="mb-6 flex flex-wrap items-center gap-3">
         <h1 class="page-title me-auto">{{ $owner->name }}</h1>
         <a href="{{ route('agent.owners.edit', $owner) }}" class="btn-quiet">{{ __('Edit owner') }}</a>
+        <a href="{{ route('agent.properties.create', ['owner' => $owner->id]) }}" class="btn">{{ __('Add property') }}</a>
     </div>
 
     <p class="text-lg">{{ __('Phone:') }} <a href="tel:{{ $owner->phone }}" class="link"><bdi dir="ltr">{{ $owner->phone }}</bdi></a></p>

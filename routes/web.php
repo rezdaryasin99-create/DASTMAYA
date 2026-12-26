@@ -37,6 +37,10 @@ Route::middleware(['auth', 'role:agent,admin'])
     ->name('agent.')
     ->group(function () {
         Route::resource('owners', Agent\OwnerController::class)->except('destroy');
+
+        Route::resource('properties', Agent\PropertyController::class)->except('show');
+        Route::patch('/properties/{property}/status', Agent\PropertyStatusController::class)
+            ->name('properties.status');
     });
 
 // Pages for the admin only

@@ -26,7 +26,9 @@ class OwnerController extends Controller
     {
         $owner = Owner::create($request->validated());
 
-        return redirect()->route('agent.owners.show', $owner)->with('success', __('Owner saved.'));
+        // The next step is always the owner's property, so go straight to that form.
+        return redirect()->route('agent.properties.create', ['owner' => $owner->id])
+            ->with('success', __('Owner saved. Now add the property.'));
     }
 
     public function show(Owner $owner): View
