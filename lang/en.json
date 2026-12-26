@@ -1,0 +1,12 @@
+{
+    "status.offered": "Offered, office only",
+    "status.available": "On the website",
+    "status.sold": "Sold",
+    "status.archived": "Archived",
+    "request.active": "active",
+    "request.fulfilled": "fulfilled",
+    "request.cancelled": "cancelled",
+    "role.admin": "admin",
+    "role.agent": "agent",
+    "role.customer": "customer"
+}

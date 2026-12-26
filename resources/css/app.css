@@ -1,9 +1,80 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/readex-pro';
+@import '@fontsource-variable/vazirmatn';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+/* The site has one light look, also on computers set to dark mode. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* DASTPAK colors. Change a color here and it changes on every page. */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Readex Pro Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --color-accent: #1557ff;      /* blue: buttons, links, "on the site" */
+    --color-accent-dark: #0c3bb8; /* blue when the mouse is over it */
+    --color-ink: #0a1f47;         /* dark blue: text and the office menu */
+    --color-soft: #3d4f74;        /* grey blue: small text */
+    --color-wash: #eaf1ff;        /* very light blue: backgrounds */
+    --color-line: #cddaf5;        /* light blue: borders */
+    --color-sticker: #ffe58a;     /* yellow: something waits for the office */
+}
+
+@layer base {
+    /* Bigger letters on every page, because many customers find small text hard. */
+    html {
+        font-size: 112.5%;
+    }
+
+    /* Readex Pro has no Kurdish letters, so Kurdish and Arabic use Vazirmatn. */
+    :lang(ckb),
+    :lang(ar) {
+        font-family: 'Vazirmatn Variable', sans-serif;
+        letter-spacing: 0;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 3px;
+    }
+
+    /* The arrows between pages point the other way in Kurdish and Arabic. */
+    [dir='rtl'] nav svg {
+        transform: scaleX(-1);
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-block cursor-pointer rounded-md bg-accent px-5 py-2.5 text-center font-semibold text-white hover:bg-accent-dark;
+    }
+
+    .btn-quiet {
+        @apply inline-block cursor-pointer rounded-md border border-line bg-white px-4 py-2 text-center text-accent hover:border-accent;
+    }
+
+    .input {
+        @apply w-full rounded-md border-2 border-line bg-white px-3 py-2.5 focus:border-accent focus:outline-2 focus:outline-accent;
+    }
+
+    /* The pointed arch of the old bazaar in Erbil. It is the shape of the doors on the home page. */
+    .arch {
+        clip-path: polygon(0 100%, 0 28%, 2% 23%, 6% 18.5%, 13% 14%, 22% 9.5%, 32% 6%, 42% 2.8%, 50% 0, 58% 2.8%, 68% 6%, 78% 9.5%, 87% 14%, 94% 18.5%, 98% 23%, 100% 28%, 100% 100%);
+    }
+
+    /* Makes the photo darker, so the white words are easy to read. */
+    .hero-shade {
+        background: linear-gradient(rgb(10 31 71 / 0.8), rgb(10 31 71 / 0.45));
+    }
+
+    .link {
+        @apply text-accent underline decoration-line underline-offset-4 hover:decoration-accent;
+    }
+
+    .page-title {
+        @apply text-3xl font-bold;
+    }
 }

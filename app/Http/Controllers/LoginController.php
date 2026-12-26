@@ -19,7 +19,7 @@ class LoginController extends Controller
     {
         if (! Auth::attempt($request->validated())) {
             return back()
-                ->withErrors(['email' => 'These details do not match our records.'])
+                ->withErrors(['email' => __('These details do not match our records.')])
                 ->onlyInput('email');
         }
 

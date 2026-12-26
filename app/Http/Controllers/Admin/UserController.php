@@ -33,6 +33,6 @@ class UserController extends Controller
 
         return redirect()
             ->route('admin.users.index')
-            ->with('status', "Account created for {$user->name}.");
+            ->with('status', __('Account created for :name.', ['name' => $user->name]));
     }
 }
