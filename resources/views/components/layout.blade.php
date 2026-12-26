@@ -16,6 +16,7 @@
             <a href="{{ route('home') }}" class="me-auto text-accent"><x-logo /></a>
 
             <a href="{{ route('properties.index') }}" class="hidden hover:text-accent sm:block">{{ __('Land and houses') }}</a>
+            <a href="{{ route('website-requests.create') }}" class="hidden hover:text-accent sm:block">{{ __('Write what you want') }}</a>
 
             <x-language-links />
         </nav>

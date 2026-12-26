@@ -8,12 +8,19 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PropertyController;
+use App\Http\Controllers\WebsiteRequestController;
 use Illuminate\Support\Facades\Route;
 
 // Pages for everyone
 Route::get('/', HomeController::class)->name('home');
 Route::resource('properties', PropertyController::class)->only(['index', 'show']);
 Route::view('/photo-credits', 'photo-credits')->name('photo-credits');
+
+Route::get('/tell-us', [WebsiteRequestController::class, 'create'])->name('website-requests.create');
+Route::post('/tell-us', [WebsiteRequestController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('website-requests.store');
+Route::get('/tell-us/saved', [WebsiteRequestController::class, 'saved'])->name('website-requests.saved');
 
 Route::get('/language/{language}', LanguageController::class)
     ->whereIn('language', array_keys(config('dastpak.languages')))

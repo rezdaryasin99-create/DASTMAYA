@@ -31,6 +31,7 @@
         @empty
             <div class="col-span-full max-w-lg text-xl">
                 <p>{{ __('We do not have this today.') }}</p>
+                <a href="{{ route('website-requests.create') }}" class="btn mt-4 block">{{ __('Write what you want') }}</a>
                 <a href="{{ route('properties.index') }}" class="btn-quiet mt-3 block">{{ __('See all land and houses') }}</a>
             </div>
         @endforelse

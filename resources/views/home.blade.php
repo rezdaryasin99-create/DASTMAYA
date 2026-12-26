@@ -31,6 +31,22 @@
     </section>
 
     <x-slot:after>
+        <section class="grid bg-ink text-white lg:grid-cols-2">
+            <img src="{{ asset('images/room.jpg') }}" alt="" loading="lazy" class="aspect-[3/2] size-full object-cover">
+            <div class="max-w-xl px-4 py-12 sm:px-12 lg:self-center">
+                <h2 class="text-4xl font-bold">{{ __('You did not find it?') }}</h2>
+                <ol class="mt-8 space-y-5 text-2xl">
+                    @foreach (['write' => 'Write what you want', 'search' => 'We look for it', 'message' => 'We tell you on Telegram'] as $icon => $text)
+                        <li class="flex items-center gap-5">
+                            <span class="arch flex h-16 w-14 shrink-0 items-center justify-center bg-accent pt-3"><x-icon :name="$icon" class="size-7" /></span>
+                            {{ __($text) }}
+                        </li>
+                    @endforeach
+                </ol>
+                <a href="{{ route('website-requests.create') }}" class="btn mt-10 block py-4 text-xl">{{ __('Write what you want') }}</a>
+            </div>
+        </section>
+
         <section class="mx-auto grid w-full max-w-6xl items-center gap-x-12 gap-y-6 px-4 py-14 lg:grid-cols-2">
             <div>
                 <h2 class="text-4xl font-bold">{{ __('Do you want to sell?') }}</h2>
