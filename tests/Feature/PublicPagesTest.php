@@ -1,0 +1,101 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Property;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class PublicPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->withoutVite();
+    }
+
+    public function test_a_visitor_sees_available_properties_without_an_account(): void
+    {
+        $property = Property::factory()->create(['price' => 77000]);
+
+        $this->get('/')->assertOk()->assertSee('$77,000');
+        $this->get('/properties')->assertOk()->assertSee('$77,000');
+        $this->get("/properties/{$property->id}")->assertOk();
+    }
+
+    public function test_a_visitor_cannot_see_an_offered_property(): void
+    {
+        $property = Property::factory()->create(['price' => 77000, 'status' => 'offered']);
+
+        $this->get('/properties')->assertDontSee('$77,000');
+        $this->get("/properties/{$property->id}")->assertNotFound();
+    }
+
+    public function test_the_owner_and_the_address_stay_private(): void
+    {
+        $property = Property::factory()->create(['address' => 'Secret Street 5']);
+
+        $this->get("/properties/{$property->id}")
+            ->assertDontSee($property->owner->phone)
+            ->assertDontSee($property->owner->name)
+            ->assertDontSee('Secret Street 5');
+    }
+
+    public function test_search_uses_the_type_and_the_price(): void
+    {
+        Property::factory()->create(['type' => 'land', 'price' => 50000]);
+        Property::factory()->create(['type' => 'land', 'price' => 90000]);
+        Property::factory()->create(['type' => 'house', 'price' => 40000]);
+
+        $this->get('/properties?type=land&max_price=60000')
+            ->assertSee('$50,000')
+            ->assertDontSee('$90,000')
+            ->assertDontSee('$40,000');
+    }
+
+    public function test_a_wrong_search_shows_an_error(): void
+    {
+        $this->get('/properties?max_price=abc')->assertSessionHasErrors('max_price');
+    }
+
+    public function test_the_language_changes_and_kurdish_reads_from_right_to_left(): void
+    {
+        $this->from('/properties')->get('/language/ckb')->assertRedirect('/properties');
+        $this->get('/properties')->assertSee('dir="rtl"', false)->assertSee('زەوی و خانوو بۆ فرۆشتن');
+
+        $this->get('/language/ar');
+        $this->get('/properties')->assertSee('أراضي وبيوت للبيع');
+
+        $this->get('/language/xx')->assertNotFound();
+    }
+
+    public function test_a_property_without_a_photo_says_so(): void
+    {
+        $property = Property::factory()->create();
+
+        $this->get("/properties/{$property->id}")->assertSee('No photo yet');
+    }
+
+    public function test_the_photographers_are_named(): void
+    {
+        $this->get('/photo-credits')->assertOk()->assertSee(config('photos')[0]['author']);
+    }
+
+    public function test_a_new_visitor_sees_kurdish_first(): void
+    {
+        config(['dastpak.first_language' => 'ckb']);
+
+        $this->get('/')->assertSee('lang="ckb"', false)->assertSee('دەتەوێت چی بکڕیت؟')->assertSee('32 پارک، هەولێر');
+    }
+
+    public function test_every_text_is_in_all_languages(): void
+    {
+        $kurdish = json_decode(file_get_contents(lang_path('ckb.json')), true);
+        $arabic = json_decode(file_get_contents(lang_path('ar.json')), true);
+
+        $this->assertSame(array_keys($kurdish), array_keys($arabic));
+    }
+}

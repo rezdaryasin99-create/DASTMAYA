@@ -1,0 +1,37 @@
+<?php
+
+// The free photos on this site. The license asks us to name every photographer.
+// Real photos from the office do not belong in this list.
+return [
+    ['title' => 'Casa Bonita | Sherwood Real Estate', 'author' => 'Sherwood CC', 'url' => 'https://www.flickr.com/photos/sherwood-real-estate/5449979788'],
+    ['title' => 'Modern House in Victoria, BC', 'author' => 'pnwra', 'url' => 'https://www.flickr.com/photos/pnwra/501843262'],
+    ['title' => 'L\'ermitage Chateau & Villas, Franschhoek, SA', 'author' => 'Prasad Pillai', 'url' => 'https://www.flickr.com/photos/prasad-om/6320830371'],
+    ['title' => 'Entrance Jeda Villa Bali', 'author' => 'Bart Speelman', 'url' => 'https://www.flickr.com/photos/jedavillabali/5394252923'],
+    ['title' => 'Rose Creek Villa | 16616 Little Leaf Edmond OK', 'author' => 'Bill Wilson', 'url' => 'https://www.flickr.com/photos/okchomeseller/9306577135'],
+    ['title' => 'Casa Bonita | Sherwood Real Estate', 'author' => 'Sherwood CC', 'url' => 'https://www.flickr.com/photos/sherwood-real-estate/5449985010'],
+    ['title' => 'House for sale', 'author' => 'Daniel Oines', 'url' => 'https://www.flickr.com/photos/dno1967b/5459680680'],
+    ['title' => 'Villa Verde Greece 2015', 'author' => 'Peter Vanwelkenhuysen', 'url' => 'https://www.flickr.com/photos/pvw/20520165759'],
+    ['title' => 'Stella-Plage, Pas-de-Calais, " villas, front de mer "', 'author' => '(vincent desjardins)', 'url' => 'https://www.flickr.com/photos/endymion120/4847260560'],
+    ['title' => 'David Weekley Homes', 'author' => 'Garreth Wilcock', 'url' => 'https://www.flickr.com/photos/gjmj/4946502830'],
+    ['title' => 'Villa Estrella', 'author' => 'Sarah_Ackerman', 'url' => 'https://www.flickr.com/photos/sackerman519/6614556933'],
+    ['title' => 'Cantabria | Sherwood Real Estate', 'author' => 'Sherwood CC', 'url' => 'https://www.flickr.com/photos/sherwood-real-estate/5449889990'],
+    ['title' => 'La chambre des parents (Villa Cavrois, Croix)', 'author' => 'Jean-Pierre Dalbéra', 'url' => 'https://www.flickr.com/photos/dalbera/20673310376'],
+    ['title' => 'Meltoni & Dada', 'author' => 'Ged Carroll', 'url' => 'https://www.flickr.com/photos/renaissancechambara/5434253257'],
+    ['title' => 'Korianna House Villa Kefalonia Greece', 'author' => 'Gary Bembridge', 'url' => 'https://www.flickr.com/photos/tipsfortravellers/7973778714'],
+    ['title' => 'IMG_00Krystal Puerto Vallarta - Villa interior20_1', 'author' => 'Krystal Hotels Timeshare Mexico', 'url' => 'https://www.flickr.com/photos/krystal-hotels-timeshare/7352109044'],
+    ['title' => 'craig house 1-0193', 'author' => 'satellite98', 'url' => 'https://www.flickr.com/photos/81837064@N02/14957486008'],
+    ['title' => 'Cantabria | Sherwood Real Estate', 'author' => 'Sherwood CC', 'url' => 'https://www.flickr.com/photos/sherwood-real-estate/5449285595'],
+    ['title' => 'Cantabria | Sherwood Real Estate', 'author' => 'Sherwood CC', 'url' => 'https://www.flickr.com/photos/sherwood-real-estate/5449283747/'],
+    ['title' => 'Apex Aubergine Kitchen', 'author' => 'Steve Larkin', 'url' => 'https://www.flickr.com/photos/124705972@N06/14248796927'],
+    ['title' => 'Praire Road', 'author' => 'Paul Bowman', 'url' => 'https://www.flickr.com/photos/bowmanpics/15556263463'],
+    ['title' => 'Champs et grange', 'author' => 'Gautier Poupeau', 'url' => 'https://www.flickr.com/photos/lespetitescases/20758395852'],
+    ['title' => 'Desert meadow', 'author' => 'Auritulus Cinereus', 'url' => 'https://www.flickr.com/photos/28997580@N07/2752957091'],
+    ['title' => 'Horsethief Canyon', 'author' => 'Dogymho', 'url' => 'https://www.flickr.com/photos/4u2lookat/19370133086'],
+    ['title' => 'Rural way', 'author' => 'Raul Luna', 'url' => 'https://www.flickr.com/photos/superman_ha_muerto/6175508529'],
+    ['title' => 'IMG_0887', 'author' => 'Azeem Khan', 'url' => 'https://www.flickr.com/photos/10735919@N00/15388792802'],
+    ['title' => 'Untitled', 'author' => 'Jason Parker-Burlingham', 'url' => 'https://www.flickr.com/photos/nooks/2726693665/'],
+    ['title' => 'Iceland', 'author' => 'Francisco Antunes', 'url' => 'https://www.flickr.com/photos/vilavelosa/8718633095'],
+    ['title' => 'Farms', 'author' => 'Thomas - Minneapolis', 'url' => 'https://www.flickr.com/photos/thomas/9205647787'],
+    ['title' => 'Fountain in Erbil', 'author' => 'Hussam Mustafa', 'url' => 'https://www.flickr.com/photos/30195924@N03/6467973261'],
+    ['title' => 'Citadel van Erbil', 'author' => 'Martijn.Munneke', 'url' => 'https://www.flickr.com/photos/martijnmunneke/2979124034'],
+];

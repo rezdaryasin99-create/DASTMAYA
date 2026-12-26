@@ -2,13 +2,16 @@
 
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\PropertyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// Pages for everyone
+Route::get('/', HomeController::class)->name('home');
+Route::resource('properties', PropertyController::class)->only(['index', 'show']);
+Route::view('/photo-credits', 'photo-credits')->name('photo-credits');
 
 Route::get('/language/{language}', LanguageController::class)
     ->whereIn('language', array_keys(config('dastpak.languages')))

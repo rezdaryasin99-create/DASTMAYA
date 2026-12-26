@@ -1,0 +1,34 @@
+<x-layout :title="$property->title()">
+    <div class="grid gap-3 sm:grid-cols-3">
+        <x-property-photo :property="$property" class="aspect-[3/2] rounded-lg sm:col-span-3 sm:aspect-[3/1]" />
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
+        <div>
+            <h1 class="text-4xl font-bold sm:text-5xl">{{ $property->title() }}</h1>
+            <p class="mt-3 text-4xl font-bold text-accent sm:text-5xl">{{ $property->priceText() }}</p>
+
+            <ul class="mt-8 grid gap-x-8 border-t border-line text-xl sm:grid-cols-2">
+                <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="size" class="size-8 text-accent" />{{ $property->sizeText() }}</li>
+                <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="place" class="size-8 text-accent" />{{ $property->area->label() }}</li>
+                @if ($property->type === 'house')
+                    <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="bed" class="size-8 text-accent" />{{ __(':count rooms', ['count' => $property->bedrooms]) }}</li>
+                    <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="bath" class="size-8 text-accent" />{{ __(':count bathrooms', ['count' => $property->bathrooms]) }}</li>
+                @endif
+                @foreach ($property->features as $feature)
+                    <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="done" class="size-8 text-accent" />{{ __($feature->name) }}</li>
+                @endforeach
+            </ul>
+
+            <p dir="auto" class="mt-6 text-xl leading-relaxed whitespace-pre-line">{{ $property->description }}</p>
+        </div>
+
+        <section class="rounded-lg bg-ink px-4 py-8 text-center text-white lg:sticky lg:top-6">
+            <h2 class="text-3xl font-bold">{{ __('Do you want this one?') }}</h2>
+            <p class="mt-2 text-xl">{{ __('Call us and say this number:') }}</p>
+            <p class="arch mx-auto my-5 flex h-36 w-28 items-center justify-center bg-white pt-6 text-5xl font-bold text-accent">{{ $property->id }}</p>
+            <x-call-button class="w-full py-4" />
+            <p class="mt-5 text-lg">{{ __('Our office: :address', ['address' => __(config('dastpak.address'))]) }}</p>
+        </section>
+    </div>
+</x-layout>

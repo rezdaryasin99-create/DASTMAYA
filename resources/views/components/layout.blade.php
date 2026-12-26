@@ -15,6 +15,7 @@
         <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
             <a href="{{ route('home') }}" class="me-auto text-accent"><x-logo /></a>
 
+            <a href="{{ route('properties.index') }}" class="hidden hover:text-accent sm:block">{{ __('Land and houses') }}</a>
 
             <x-language-links />
         </nav>
@@ -62,6 +63,7 @@
                 @guest
                     <a href="{{ route('login') }}" class="hover:underline">{{ __('Office login') }}</a>
                 @endguest
+                <a href="{{ route('photo-credits') }}" class="hover:underline">{{ __('Photo credits') }}</a>
             </p>
         </div>
     </footer>
