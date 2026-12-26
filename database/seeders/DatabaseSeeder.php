@@ -2,18 +2,16 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * The order matters: properties need an agent, and buyers need areas.
      */
     public function run(): void
     {
         $this->call(UserSeeder::class);
+        $this->call(PropertySeeder::class);
     }
 }
