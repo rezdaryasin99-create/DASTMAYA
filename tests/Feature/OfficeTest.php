@@ -7,6 +7,8 @@ use App\Models\Owner;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class OfficeTest extends TestCase
@@ -80,6 +82,23 @@ class OfficeTest extends TestCase
             ->assertSessionHasErrors('area');
 
         $this->assertModelExists($area);
+    }
+
+    public function test_a_photo_is_saved_and_deleted(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->agent()->create());
+
+        $photo = UploadedFile::fake()->createWithContent('house.png', base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+        ));
+        $this->post('/agent/properties', $this->form(['photos' => [$photo]]))->assertSessionHasNoErrors();
+
+        $image = Property::first()->images()->first();
+        Storage::disk('public')->assertExists($image->path);
+
+        $this->delete("/agent/property-images/{$image->id}");
+        Storage::disk('public')->assertMissing($image->path);
     }
 
     private function form(array $changes = []): array

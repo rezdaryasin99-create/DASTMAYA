@@ -45,8 +45,9 @@ class PropertyController extends Controller
     public function store(StorePropertyRequest $request): RedirectResponse
     {
         $data = $request->validated();
-        $property = $request->user()->properties()->create(Arr::except($data, 'features'));
+        $property = $request->user()->properties()->create(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
+        $this->savePhotos($request, $property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
@@ -61,8 +62,9 @@ class PropertyController extends Controller
     public function update(UpdatePropertyRequest $request, Property $property): RedirectResponse
     {
         $data = $request->validated();
-        $property->update(Arr::except($data, 'features'));
+        $property->update(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
+        $this->savePhotos($request, $property);
 
         return redirect()->route('agent.properties.index')->with('success', __('Property saved.'));
     }
@@ -85,5 +87,12 @@ class PropertyController extends Controller
             'owners' => Owner::orderBy('name')->get(),
             'features' => Feature::orderBy('name')->get(),
         ];
+    }
+
+    private function savePhotos(StorePropertyRequest $request, Property $property): void
+    {
+        foreach ($request->file('photos', []) as $photo) {
+            $property->images()->create(['path' => $photo->store('properties', 'public')]);
+        }
     }
 }

@@ -1,6 +1,9 @@
 <x-layout :title="$property->title()">
     <div class="grid gap-3 sm:grid-cols-3">
-        <x-property-photo :property="$property" class="aspect-[3/2] rounded-lg sm:col-span-3 sm:aspect-[3/1]" />
+        <x-property-photo :property="$property" @class(['aspect-[3/2] w-full rounded-lg', 'sm:col-span-2 sm:row-span-2' => $property->images->count() > 1, 'sm:col-span-3 sm:aspect-[2/1]' => $property->images->count() < 2]) />
+        @foreach ($property->images->skip(1) as $image)
+            <img src="{{ $image->url() }}" alt="{{ __('Photo :number', ['number' => $loop->iteration + 1]) }}" class="aspect-[3/2] size-full rounded-lg object-cover">
+        @endforeach
     </div>
 
     <div class="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.6fr_1fr]">

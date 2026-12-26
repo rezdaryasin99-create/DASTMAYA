@@ -40,6 +40,13 @@
         <x-field-error name="features.*" />
     </fieldset>
 
+    <div class="sm:col-span-2">
+        <label for="photos" class="mb-1 block font-medium">{{ __('Add photos (up to 6, each under 4 MB)') }}</label>
+        <input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple class="input">
+        <x-field-error name="photos" />
+        <x-field-error name="photos.*" />
+    </div>
+
     <div>
         <label for="status" class="mb-1 block font-medium">{{ __('Where is it now?') }}</label>
         <select id="status" name="status" class="input">

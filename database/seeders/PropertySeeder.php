@@ -8,6 +8,7 @@ use App\Models\Owner;
 use App\Models\Property;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 class PropertySeeder extends Seeder
 {
@@ -58,6 +59,16 @@ class PropertySeeder extends Seeder
             // Land has no garage or garden.
             $choices = $type === 'land' ? $features->whereNotIn('name', ['Garage', 'Garden']) : $features;
             $property->features()->attach($choices->random(2));
+
+            // Free sample photos. The names of the photographers are in config/photos.php.
+            $photos = $type === 'land'
+                ? ['land-'.(intdiv($number, 2) % 9 + 1)]
+                : ['house-'.(intdiv($number, 2) % 10 + 1), 'room-'.(($number + 6) % 10 + 1), 'room-'.(($number + 7) % 10 + 1)];
+
+            foreach ($photos as $photo) {
+                Storage::disk('public')->put("sample/$photo.jpg", file_get_contents(database_path("seeders/photos/$photo.jpg")));
+                $property->images()->create(['path' => "sample/$photo.jpg"]);
+            }
         }
 
         // Two old offers, so the "Ask the owner" list is not empty.

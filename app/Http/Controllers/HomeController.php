@@ -11,7 +11,7 @@ class HomeController extends Controller
     {
         return view('home', [
             'properties' => Property::query()
-                ->with('area')
+                ->with('area', 'images')
                 ->where('status', 'available')
                 ->latest('id')
                 ->take(5)

@@ -28,6 +28,8 @@ class StorePropertyRequest extends FormRequest
             'bathrooms' => ['nullable', 'required_if:type,house', 'prohibited_if:type,land', 'integer', 'between:0,50'],
             'features' => ['nullable', 'array'],
             'features.*' => ['integer', 'exists:features,id'],
+            'photos' => ['nullable', 'array', 'max:6'],
+            'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ];
     }
 
@@ -41,6 +43,8 @@ class StorePropertyRequest extends FormRequest
             'bathrooms.required_if' => __('A house needs the number of bathrooms.'),
             'bedrooms.prohibited_if' => __('Land has no bedrooms. Leave this empty.'),
             'bathrooms.prohibited_if' => __('Land has no bathrooms. Leave this empty.'),
+            'photos.*.image' => __('Every photo must be a picture file.'),
+            'photos.*.max' => __('Every photo must be smaller than 4 MB.'),
         ];
     }
 }

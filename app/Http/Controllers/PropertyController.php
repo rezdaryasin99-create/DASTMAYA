@@ -12,7 +12,7 @@ class PropertyController extends Controller
     public function index(SearchPropertyRequest $request): View
     {
         $properties = Property::query()
-            ->with('area')
+            ->with('area', 'images')
             ->where('status', 'available')
             ->filter($request->validated())
             ->latest('id')
@@ -29,7 +29,7 @@ class PropertyController extends Controller
     {
         abort_unless($property->status === 'available', 404);
 
-        $property->load('area', 'features');
+        $property->load('area', 'features', 'images');
 
         return view('properties.show', ['property' => $property]);
     }

@@ -41,6 +41,8 @@ Route::middleware(['auth', 'role:agent,admin'])
         Route::resource('properties', Agent\PropertyController::class)->except('show');
         Route::patch('/properties/{property}/status', Agent\PropertyStatusController::class)
             ->name('properties.status');
+        Route::delete('/property-images/{propertyImage}', [Agent\PropertyImageController::class, 'destroy'])
+            ->name('property-images.destroy');
     });
 
 // Pages for the admin only
