@@ -24,8 +24,10 @@
             <nav aria-label="{{ __('Office') }}" class="overflow-x-auto bg-ink text-white">
                 <div class="mx-auto flex max-w-6xl gap-6 px-4 py-3 whitespace-nowrap">
                     <x-office-link route="dashboard">{{ __('Today') }}</x-office-link>
+                    <x-office-link route="agent.owners.index">{{ __('Owners') }}</x-office-link>
 
                     @if (auth()->user()->hasRole(App\Enums\Role::Admin))
+                        <x-office-link route="admin.areas.index">{{ __('Areas') }}</x-office-link>
                         <x-office-link route="admin.users.index">{{ __('Users') }}</x-office-link>
                     @endif
                     <form method="POST" action="{{ route('logout') }}" class="ms-auto">

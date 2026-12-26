@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AreaController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Agent;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LanguageController;
@@ -29,6 +31,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 });
 
+// Pages for the office: agents and admins
+Route::middleware(['auth', 'role:agent,admin'])
+    ->prefix('agent')
+    ->name('agent.')
+    ->group(function () {
+        Route::resource('owners', Agent\OwnerController::class)->except('destroy');
+    });
+
+// Pages for the admin only
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
@@ -36,4 +47,6 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
+
+        Route::resource('areas', AreaController::class)->only(['index', 'store', 'destroy']);
     });
