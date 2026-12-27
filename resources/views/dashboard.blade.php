@@ -3,6 +3,10 @@
 
     @if (! $isStaff)
         <p class="mt-2">{{ __('This account has no office pages. Ask the admin if you work at DASTPAK.') }}</p>
+                <form method="POST" action="{{ route('logout') }}" class="mt-8">
+            @csrf
+            <button type="submit" class="btn-quiet">{{ __('Log out') }}</button>
+        </form>
     @else
         <div class="mt-8 grid items-start gap-10 lg:grid-cols-2">
             <section>

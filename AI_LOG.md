@@ -8,10 +8,13 @@
 
 - 25 December 2026: Claude wrote the code for roles, fake users, login, role checks, the admin user pages and their tests, with a guide that explains them.
 - Claude chose a hand-written login instead of a starter kit, so there is less code to explain.
+- 25 to 27 December 2026: Claude wrote the code for the design, the three languages, the property board, photos, buyer matching, Telegram messages, the Today page, the menu, the four areas and the logo. We copied each part, ran it, tested it and committed it.
+- Claude helped us write this log.
 
-## What I wrote or changed by hand
+## What we wrote or changed by hand
 
-(Fill in what you really did, with the date and the file.)
+- 27 December 2026, Balla: made the logo smaller on cards without a photo, in `property-photo.blade.php`. Claude gave the line.
+- 27 December 2026, Rezdar: added a "Log out" button for customers, in `dashboard.blade.php`. Claude gave the code.
 
 ## ERD critique
 
@@ -19,7 +22,9 @@
 
 ## Code review 1
 
-(Each finding, accepted or rejected, and why.)
+Claude reviewed the code on 27 December 2026 and found 6 problems.
+
+1. A customer account had no "Log out" button. Accepted, because when customers finish using their accounts, they can log out to prevent other people from accessing their accounts. Example: a customer logs in on a computer at a university. If they leave without logging out, another person might access their account.
 
 ## Code review 2
 
@@ -27,4 +32,7 @@
 
 ## Times AI was wrong
 
-(At least two real cases, and how you caught them.)
+1. Claude made up the areas of the office (Ankawa, Gulan and Kasnazan). Rezdar saw this and gave the four real areas: 32 Park, Turaq, Baxumnara and Bakhtyari.
+2. Claude wrote the Arabic name of Turaq wrong (توراق). Rezdar corrected it to تورق.
+3. Claude forgot to translate the label "Price in $", so it stayed in English on the Kurdish page. Claude found it in our screenshot, and we fixed it.
+4. The new logo was too wide in the "No photo yet" box. Claude found it in our screenshot, and Balla fixed the line by hand.
