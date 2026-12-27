@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 // Pages for everyone
 Route::get('/', HomeController::class)->name('home');
 Route::resource('properties', PropertyController::class)->only(['index', 'show']);
+Route::view('/contact', 'contact')->name('contact');
 Route::view('/photo-credits', 'photo-credits')->name('photo-credits');
 
 Route::get('/tell-us', [WebsiteRequestController::class, 'create'])->name('website-requests.create');

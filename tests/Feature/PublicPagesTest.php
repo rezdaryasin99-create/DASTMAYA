@@ -91,6 +91,23 @@ class PublicPagesTest extends TestCase
         $this->get('/')->assertSee('lang="ckb"', false)->assertSee('دەتەوێت چی بکڕیت؟')->assertSee('32 پارک، هەولێر');
     }
 
+    public function test_the_menu_opens_every_page(): void
+    {
+        foreach (['/', '/properties', '/contact'] as $page) {
+            $this->get($page)
+                ->assertOk()
+                ->assertSeeInOrder(['Home', 'Properties', 'Contact us'])
+                ->assertSee('aria-current="page"', false);
+        }
+    }
+
+    public function test_the_contact_page_shows_the_office_details_from_the_settings(): void
+    {
+        config(['dastpak.contact_name' => 'Sample Name', 'dastpak.phone' => '0000 000 0000']);
+
+        $this->get('/contact')->assertSee('Sample Name')->assertSee('0000 000 0000');
+    }
+
     public function test_every_text_is_in_all_languages(): void
     {
         $kurdish = json_decode(file_get_contents(lang_path('ckb.json')), true);

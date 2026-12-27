@@ -12,14 +12,18 @@
 </head>
 <body class="flex min-h-screen flex-col bg-white text-ink">
     <header>
-        <nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-            <a href="{{ route('home') }}" class="me-auto text-accent"><x-logo /></a>
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-2 px-4 lg:gap-x-10">
+            <a href="{{ route('home') }}" class="py-3 text-accent"><x-logo /></a>
 
-            <a href="{{ route('properties.index') }}" class="hidden hover:text-accent sm:block">{{ __('Land and houses') }}</a>
-            <a href="{{ route('website-requests.create') }}" class="hidden hover:text-accent sm:block">{{ __('Write what you want') }}</a>
+            {{-- On a phone, the menu goes under the logo, with every word visible. --}}
+            <nav aria-label="{{ __('Menu') }}" class="order-last flex w-full justify-between lg:order-none lg:me-auto lg:w-auto lg:gap-8 lg:self-stretch lg:*:content-center">
+                <x-menu-link route="home">{{ __('Home') }}</x-menu-link>
+                <x-menu-link route="properties.index">{{ __('Properties') }}</x-menu-link>
+                <x-menu-link route="contact">{{ __('Contact us') }}</x-menu-link>
+            </nav>
 
             <x-language-links />
-        </nav>
+        </div>
 
         @if ($isStaff)
             <nav aria-label="{{ __('Office') }}" class="overflow-x-auto bg-ink text-white">
