@@ -17,15 +17,7 @@ class PropertySeeder extends Seeder
      */
     public function run(): void
     {
-        $areas = collect([
-            ['32 Park', '32 پارک', '32 بارك'],
-            ['Ankawa', 'عەنکاوە', 'عنكاوا'],
-            ['Bakhtiari', 'بەختیاری', 'بختياري'],
-            ['Gulan', 'گوڵان', 'كولان'],
-            ['Kasnazan', 'کەسنەزان', 'كسنزان'],
-        ])->map(fn ($names) => Area::create([
-            'name' => $names[0], 'name_ku' => $names[1], 'name_ar' => $names[2],
-        ]));
+        $areas = Area::all();
 
         $features = collect(['Corner', 'Wide street', 'Garage', 'Garden', 'Near a school', 'Near a park'])
             ->map(fn ($name) => Feature::create(['name' => $name]));
