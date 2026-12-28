@@ -3,18 +3,21 @@
 ## Tools used
 
 - Claude (Anthropic)
+- ChatGPT (OpenAI), to help us explain the code review
 
 ## What AI wrote
 
 - 25 December 2026: Claude wrote the code for roles, fake users, login, role checks, the admin user pages and their tests, with a guide that explains them.
 - Claude chose a hand-written login instead of a starter kit, so there is less code to explain.
 - 25 to 27 December 2026: Claude wrote the code for the design, the three languages, the property board, photos, buyer matching, Telegram messages, the Today page, the menu, the four areas and the logo. We copied each part, ran it, tested it and committed it.
+- 28 December 2026: Claude wrote the new login page design. Rezdar said no to the first design and sent a picture of the style we wanted.
 - Claude helped us write this log.
 
 ## What we wrote or changed by hand
 
 - 27 December 2026, Balla: made the logo smaller on cards without a photo, in `property-photo.blade.php`. Claude gave the line.
 - 27 December 2026, Rezdar: added a "Log out" button for customers, in `dashboard.blade.php`. Claude gave the code.
+- 28 December 2026, Rezdar: gave the login and the buyer form separate try counters, in `routes/web.php`. Claude gave the two lines.
 
 ## ERD critique
 
@@ -25,6 +28,7 @@
 Claude reviewed the code on 27 December 2026 and found 6 problems.
 
 1. A customer account had no "Log out" button. Accepted, because when customers finish using their accounts, they can log out to prevent other people from accessing their accounts. Example: a customer logs in on a computer at a university. If they leave without logging out, another person might access their account.
+2. The login and the buyer form shared one counter for too many tries, so 5 forms from the office Wi-Fi could block the login for up to a minute. Accepted, because now 5 buyers can send the form from the same Wi-Fi, and I can still log in normally and see their requests.
 
 ## Code review 2
 
