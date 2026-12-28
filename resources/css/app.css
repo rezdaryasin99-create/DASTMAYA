@@ -19,6 +19,7 @@
     --color-wash: #eaf1ff;        /* very light blue: backgrounds */
     --color-line: #cddaf5;        /* light blue: borders */
     --color-sticker: #ffe58a;     /* yellow: something waits for the office */
+    --color-cream: #f5e3a6;       /* light yellow: the login page */
 }
 
 @layer base {
@@ -68,6 +69,19 @@
     /* Makes the photo darker, so the white words are easy to read. */
     .hero-shade {
         background: linear-gradient(rgb(10 31 71 / 0.8), rgb(10 31 71 / 0.45));
+    }
+
+    /* Light yellow glass: you see a little of the photo through the box. */
+    .glass {
+        background: rgb(255 246 214 / 0.75);
+        border: 2px solid rgb(255 255 255 / 0.8);
+        backdrop-filter: blur(6px);
+    }
+
+    /* Warm light from the top left corner, like the sun. */
+    .sunlight {
+        background: radial-gradient(circle at 0 0, rgb(255 214 90 / 0.9), transparent 45%);
+        mix-blend-mode: screen;
     }
 
     .link {

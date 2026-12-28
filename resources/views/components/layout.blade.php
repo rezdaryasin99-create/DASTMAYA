@@ -55,20 +55,22 @@
     {{-- "hero" and "after" are for parts that are as wide as the screen. --}}
     {{ $hero ?? '' }}
 
-    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        {{ $slot }}
-    </main>
+    @if ($slot->isNotEmpty())
+        <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+            {{ $slot }}
+        </main>
+    @endif
 
     {{ $after ?? '' }}
 
     <footer class="bg-ink text-white">
-        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-lg sm:grid-cols-3">
-            <x-logo />
+        <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-lg lg:grid-cols-3">
+            <x-logo class="justify-self-start" />
             <div class="space-y-2">
                 <p class="flex items-center gap-2"><x-icon name="place" />{{ __(config('dastpak.address')) }}</p>
                 <x-office-contact />
             </div>
-            <p class="flex flex-col gap-2 sm:items-end">
+            <p class="flex flex-col gap-2 lg:items-end">
                 @guest
                     <a href="{{ route('login') }}" class="hover:underline">{{ __('Office login') }}</a>
                 @endguest

@@ -34,4 +34,5 @@ return [
     ['title' => 'Farms', 'author' => 'Thomas - Minneapolis', 'url' => 'https://www.flickr.com/photos/thomas/9205647787'],
     ['title' => 'Fountain in Erbil', 'author' => 'Hussam Mustafa', 'url' => 'https://www.flickr.com/photos/30195924@N03/6467973261'],
     ['title' => 'Citadel van Erbil', 'author' => 'Martijn.Munneke', 'url' => 'https://www.flickr.com/photos/martijnmunneke/2979124034'],
+    ['title' => 'Bergskristallen special', 'author' => 'Fiskarhedenvillan', 'url' => 'https://www.flickr.com/photos/fiskarhedenvillan/3100374254'],
 ];
