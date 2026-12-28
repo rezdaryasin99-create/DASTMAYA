@@ -18,6 +18,7 @@
 - 27 December 2026, Balla: made the logo smaller on cards without a photo, in `property-photo.blade.php`. Claude gave the line.
 - 27 December 2026, Rezdar: added a "Log out" button for customers, in `dashboard.blade.php`. Claude gave the code.
 - 28 December 2026, Rezdar: gave the login and the buyer form separate try counters, in `routes/web.php`. Claude gave the two lines.
+- 28 December 2026, Rezdar: made the phone box accept only numbers, in two form files and two language files. Claude gave the lines.
 
 ## ERD critique
 
@@ -29,6 +30,7 @@ Claude reviewed the code on 27 December 2026 and found 6 problems.
 
 1. A customer account had no "Log out" button. Accepted, because when customers finish using their accounts, they can log out to prevent other people from accessing their accounts. Example: a customer logs in on a computer at a university. If they leave without logging out, another person might access their account.
 2. The login and the buyer form shared one counter for too many tries, so 5 forms from the office Wi-Fi could block the login for up to a minute. Accepted, because now 5 buyers can send the form from the same Wi-Fi, and I can still log in normally and see their requests.
+3. The phone box accepted any word, like "hello". We first wanted to reject this, then accepted it, because a phone must be numbers, not text.
 
 ## Code review 2
 

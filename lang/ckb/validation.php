@@ -4,6 +4,7 @@ return [
     'required' => 'تکایە :attribute پڕ بکەرەوە.',
     'string' => ':attribute دەبێت نووسین بێت.',
     'integer' => ':attribute دەبێت ژمارەیەکی تەواو بێت.',
+    'regex' => ':attribute دەبێت تەنها ژمارە بێت.',
     'email' => 'ئیمەیڵێکی دروست بنووسە.',
     'unique' => 'ئەم :attribute پێشتر بەکارهاتووە.',
     'confirmed' => 'دوو وشە نهێنییەکە وەک یەک نین.',

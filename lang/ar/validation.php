@@ -4,6 +4,7 @@ return [
     'required' => 'يرجى ملء حقل :attribute.',
     'string' => 'يجب أن يكون :attribute نصاً.',
     'integer' => 'يجب أن يكون :attribute رقماً صحيحاً.',
+    'regex' => 'يجب أن يتكون :attribute من أرقام فقط.',
     'email' => 'اكتب بريداً إلكترونياً صحيحاً.',
     'unique' => 'قيمة :attribute مستخدمة من قبل.',
     'confirmed' => 'كلمتا المرور غير متطابقتين.',
