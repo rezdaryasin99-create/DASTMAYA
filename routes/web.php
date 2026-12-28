@@ -19,7 +19,7 @@ Route::view('/photo-credits', 'photo-credits')->name('photo-credits');
 
 Route::get('/tell-us', [WebsiteRequestController::class, 'create'])->name('website-requests.create');
 Route::post('/tell-us', [WebsiteRequestController::class, 'store'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:5,1,tell-us')
     ->name('website-requests.store');
 Route::get('/tell-us/saved', [WebsiteRequestController::class, 'saved'])->name('website-requests.saved');
 
@@ -30,7 +30,7 @@ Route::get('/language/{language}', LanguageController::class)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:5,1,login')
         ->name('login.store');
 });
 
