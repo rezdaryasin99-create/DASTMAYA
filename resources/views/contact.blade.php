@@ -14,7 +14,11 @@
         <section>
             <h2 class="text-4xl font-bold">{{ __('Our office') }}</h2>
             <ul class="mt-6 border-t border-line text-2xl">
-                <li class="flex items-center gap-4 border-b border-line py-5"><x-icon name="place" class="size-8 text-accent" />{{ __(config('dastpak.address')) }}</li>
+                <li class="flex items-center gap-4 border-b border-line py-5"><x-icon name="place" class="size-8 text-accent" />
+                    <span>{{ __(config('dastpak.address')) }}<span class="block text-xl text-soft">{{ __('Opposite Italian Village 1') }}</span>
+                        <a href="{{ config('dastpak.map_url') }}" target="_blank" rel="noopener" class="link text-xl">{{ __('Show on the map') }}</a>
+                    </span>
+                </li>
                 {{-- The name comes from the .env file, like the phone number in the call button. --}}
                 @if (config('dastpak.contact_name'))
                     <li class="flex items-center gap-4 border-b border-line py-5"><x-icon name="person" class="size-8 text-accent" />{{ __(config('dastpak.contact_name')) }}</li>

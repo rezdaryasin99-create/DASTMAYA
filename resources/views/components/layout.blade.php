@@ -68,7 +68,7 @@
         <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 text-lg lg:grid-cols-3">
             <x-logo class="justify-self-start" />
             <div class="space-y-2">
-                <p class="flex items-center gap-2"><x-icon name="place" />{{ __(config('dastpak.address')) }}</p>
+                <a href="{{ config('dastpak.map_url') }}" target="_blank" rel="noopener" class="flex items-center gap-2 hover:underline"><x-icon name="place" />{{ __(config('dastpak.address')) }}</a>
                 <x-office-contact />
             </div>
             <p class="flex flex-col gap-2 lg:items-end">

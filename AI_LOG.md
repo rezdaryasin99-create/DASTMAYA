@@ -20,6 +20,7 @@
 - 29 December 2026: Rezdar saw that "Wide street" does not say how many meters. Claude added the street width to a property: a migration, a form box, a rule and a test.
 - 29 December 2026: Rezdar did not like the login page and sent a picture of a style with diamond photos. Claude wrote the new page (`diamond-photos.blade.php`). Rezdar chose the light blue color and the picture of the house.
 - 29 December 2026: Rezdar asked for an About us page and told Claude what to say about the office. Claude corrected the English, added the part "How we help you", translated it and wrote the page, with a test.
+- 29 December 2026: Rezdar gave the place of the office (opposite Italian Village 1) and the Google Maps link. Claude added them to the contact page and the footer.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand

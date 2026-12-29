@@ -3,6 +3,7 @@
 return [
     // The office details on every page. The name and phone are in .env, not in Git.
     'address' => env('DASTPAK_ADDRESS', '32 Park, Erbil'),
+    'map_url' => 'https://maps.app.goo.gl/hWHDWvhzgc8TWaUd9',
     'contact_name' => env('DASTPAK_CONTACT_NAME'),
     'phone' => env('DASTPAK_PHONE'),
 

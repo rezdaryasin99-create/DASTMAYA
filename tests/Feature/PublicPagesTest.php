@@ -126,7 +126,7 @@ class PublicPagesTest extends TestCase
     {
         config(['dastpak.contact_name' => 'Sample Name', 'dastpak.phone' => '0000 000 0000']);
 
-        $this->get('/contact')->assertSee('Sample Name')->assertSee('0000 000 0000');
+        $this->get('/contact')->assertSee('Sample Name')->assertSee('0000 000 0000')->assertSee('Opposite Italian Village 1')->assertSee(config('dastpak.map_url'));
     }
 
     public function test_every_text_is_in_all_languages(): void
