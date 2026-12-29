@@ -25,7 +25,11 @@
 
 ## ERD critique
 
-(What AI said about your ERD, and what you changed.)
+Claude drew the plan of the database from our description of the office. On 29 December 2026 Claude compared the diagram in the README with the real tables and found 3 points. We agreed with what Claude recommended for each one.
+
+1. The diagram forgot the `description` of a property. Accepted, and we added it to the diagram.
+2. When a property is sold, we do not save the date or who bought it. Rejected for now, because the office can already see which properties are sold, and there is little time before the deadline.
+3. The same owner can be added twice with the same phone number. Rejected for now, because the office can look in the list of owners first.
 
 ## Code review 1
 
