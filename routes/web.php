@@ -71,6 +71,7 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::get('/users/create', [UserController::class, 'create'])->name('users.create');
         Route::post('/users', [UserController::class, 'store'])->name('users.store');
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
 
         Route::resource('areas', AreaController::class)->only(['index', 'store', 'destroy']);
     });

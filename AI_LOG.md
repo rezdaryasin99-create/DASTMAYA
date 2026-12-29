@@ -14,6 +14,7 @@
 - 29 December 2026: Claude wrote the language choice in the office form for a new buyer, with a test. We copied it, ran it and tested it.
 - 29 December 2026: Claude wrote `PhotoCleaner.php`, which saves photos without their GPS place, with two tests. We copied it, ran it and tested it.
 - 29 December 2026: Claude wrote the change that lets the online site use a secret demo password, with a test. We copied it, ran it and tested it.
+- 29 December 2026: Claude wrote the fixes for code review 2, with a test. We copied them, ran them and tested them.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand
@@ -44,7 +45,13 @@ Claude reviewed the code on 27 December 2026 and found 6 problems.
 
 ## Code review 2
 
-(Each finding, accepted or rejected, and why.)
+Claude reviewed the code again on 29 December 2026 and found 5 problems. Claude explained each one and recommended to accept all of them, and we agreed.
+
+1. If Telegram did not answer, saving a property waited 10 seconds for each buyer. Accepted, because the office could think the site is broken and save the property twice. Now it waits 3 seconds.
+2. The form promises photos up to 4 MB, but PHP can stop at 2 MB. Accepted, because many phone photos are bigger than 2 MB. On Rezdar's computer the limit was already 2 GB, so we changed nothing there. We wrote the step in the README for other computers.
+3. The admin could not delete an account. Accepted, because an agent who leaves the office could still see the phone numbers of owners and buyers. Now the admin has a "Delete" button, and the properties of the agent go to the admin.
+4. The Today page asked the database again for the area of every property (the N+1 problem). Accepted, because the page gets slower with more properties. Now it loads the areas together.
+5. Four packages had security warnings. Accepted, because an update removes the warnings and all tests still pass.
 
 ## Times AI was wrong
 

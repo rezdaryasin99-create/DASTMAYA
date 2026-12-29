@@ -37,6 +37,8 @@ You need PHP 8.3 or newer (with the `gd` and `exif` extensions), Composer, Node.
 9. `npm run build`
 10. `php artisan serve`
 
+For photos up to 4 MB, open `php.ini` (`php --ini` shows where it is) and set `upload_max_filesize=5M` and `post_max_size=30M`. Then start the site again.
+
 Optional lines in `.env`:
 
 - `DASTPAK_CONTACT_NAME` and `DASTPAK_PHONE` show the office contact on every page.

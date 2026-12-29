@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\Role;
+use App\Models\Property;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -55,6 +56,22 @@ class RoleAccessTest extends TestCase
             ->assertForbidden();
 
         $this->assertDatabaseMissing('users', ['email' => 'new@example.com']);
+    }
+
+    public function test_admin_deletes_an_agent_and_keeps_the_properties(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $property = Property::factory()->create();
+        $agent = $property->agent;
+
+        $this->actingAs($agent)->delete("/admin/users/{$agent->id}")->assertForbidden();
+
+        $this->actingAs($admin)->delete("/admin/users/{$admin->id}")->assertForbidden();
+        $this->delete("/admin/users/{$agent->id}")->assertRedirect('/admin/users');
+
+        $this->assertModelMissing($agent);
+        $this->assertModelExists($admin);
+        $this->assertSame($admin->id, $property->fresh()->agent_id);
     }
 
     private function newAgent(): array

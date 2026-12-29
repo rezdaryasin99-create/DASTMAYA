@@ -22,7 +22,8 @@ class Telegram
     {
         $url = 'https://api.telegram.org/bot'.config('services.telegram.token').'/'.$method;
 
-        $timeout = ($data['timeout'] ?? 0) + 10;
+        // Wait only 3 seconds, so the office does not wait long when Telegram is slow.
+        $timeout = ($data['timeout'] ?? 0) + 3;
 
         try {
             $response = Http::timeout($timeout)->post($url, $data);

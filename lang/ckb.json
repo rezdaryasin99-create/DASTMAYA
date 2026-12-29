@@ -145,6 +145,8 @@
     "Area deleted.": "ناوچە سڕایەوە.",
     ":area is in use, so it cannot be deleted.": ":area بەکاردێت، بۆیە ناسڕدرێتەوە.",
     "Account created for :name.": "هەژمار بۆ :name دروست کرا.",
+    "Delete the account of :name?": "هەژماری :name بسڕدرێتەوە؟",
+    "Account of :name deleted.": "هەژماری :name سڕایەوە.",
     "These details do not match our records.": "ئەم زانیارییانە ڕاست نین.",
     "The price must be more than zero.": "نرخ دەبێت لە سفر زیاتر بێت.",
     "Choose an area.": "ناوچەیەک هەڵبژێرە.",

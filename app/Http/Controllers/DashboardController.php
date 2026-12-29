@@ -27,12 +27,12 @@ class DashboardController extends Controller
             'isStaff' => true,
             'buyersToCall' => BuyerRequest::where('status', 'active')
                 ->whereHas('properties', $notTold)
-                ->with(['properties' => $notTold])
+                ->with(['area', 'properties' => $notTold, 'properties.area'])
                 ->get(),
             'propertiesToCheck' => Property::whereIn('status', ['offered', 'available'])
                 ->where('checked_at', '<', now()->subDays(30))
                 ->when($user->hasRole(Role::Agent), fn ($query) => $query->where('agent_id', $user->id))
-                ->with('owner')
+                ->with('owner', 'area')
                 ->oldest('checked_at')
                 ->get(),
         ]);

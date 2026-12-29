@@ -145,6 +145,8 @@
     "Area deleted.": "تم حذف المنطقة.",
     ":area is in use, so it cannot be deleted.": ":area مستخدمة، لذلك لا يمكن حذفها.",
     "Account created for :name.": "تم إنشاء حساب لـ :name.",
+    "Delete the account of :name?": "هل تريد حذف حساب :name؟",
+    "Account of :name deleted.": "تم حذف حساب :name.",
     "These details do not match our records.": "هذه البيانات غير صحيحة.",
     "The price must be more than zero.": "يجب أن يكون السعر أكثر من صفر.",
     "Choose an area.": "اختر منطقة.",
