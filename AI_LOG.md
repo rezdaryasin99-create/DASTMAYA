@@ -13,6 +13,7 @@
 - 28 December 2026: Claude wrote the new login page design. Rezdar said no to the first design and sent a picture of the style we wanted.
 - 29 December 2026: Claude wrote the language choice in the office form for a new buyer, with a test. We copied it, ran it and tested it.
 - 29 December 2026: Claude wrote `PhotoCleaner.php`, which saves photos without their GPS place, with two tests. We copied it, ran it and tested it.
+- 29 December 2026: Claude wrote the change that lets the online site use a secret demo password, with a test. We copied it, ran it and tested it.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand
@@ -35,6 +36,7 @@ Claude reviewed the code on 27 December 2026 and found 6 problems.
 3. The phone box accepted any word, like "hello". We first wanted to reject this, then accepted it, because a phone must be numbers, not text.
 4. When the office added a buyer, the site saved the language of the office page, so an Arabic buyer could get Telegram messages in Kurdish. Accepted, because the buyer may not understand Kurdish or English. Now the office chooses the language of the buyer.
 5. Phones write the GPS place inside a photo, so a visitor could download a photo and find the address that only the office should see. Accepted, because the house of the owner must stay private and safe, and buyers must not skip the office and go to the owner.
+6. The README shows the admin email and password, so if the site goes online, anyone could log in as admin. Accepted, because it is dangerous: a stranger could change or archive our properties and see the phone numbers of all owners and buyers. Claude explained this danger to us first. Now a secret line in `.env` changes the password.
 
 ## Code review 2
 

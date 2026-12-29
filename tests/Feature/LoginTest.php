@@ -3,12 +3,25 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class LoginTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_the_demo_password_can_be_changed_for_the_online_site(): void
+    {
+        config(['dastpak.demo_password' => 'a-long-secret-one']);
+        $this->seed(UserSeeder::class);
+
+        $this->post('/login', ['email' => 'admin@example.com', 'password' => 'password']);
+        $this->assertGuest();
+
+        $this->post('/login', ['email' => 'admin@example.com', 'password' => 'a-long-secret-one']);
+        $this->assertAuthenticated();
+    }
 
     public function test_user_can_log_in_with_the_right_password(): void
     {

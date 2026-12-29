@@ -12,21 +12,26 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        $password = config('dastpak.demo_password');
+
         User::factory()->admin()->create([
             'name' => 'Demo Admin',
             'email' => 'admin@example.com',
+            'password' => $password,
         ]);
 
         User::factory()->agent()->create([
             'name' => 'Demo Agent',
             'email' => 'agent@example.com',
+            'password' => $password,
         ]);
 
         User::factory()->create([
             'name' => 'Demo Customer',
             'email' => 'customer@example.com',
+            'password' => $password,
         ]);
 
-        User::factory(10)->create();
+        User::factory(10)->create(['password' => $password]);
     }
 }
