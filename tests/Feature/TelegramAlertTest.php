@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\Role;
 use App\Models\BuyerRequest;
 use App\Models\Property;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -44,6 +46,20 @@ class TelegramAlertTest extends TestCase
 
         Http::assertSent(fn ($request) => str_contains($request['text'], 'سڵاو'));
         $this->assertTrue(app()->isLocale('en'));
+    }
+
+    public function test_the_office_chooses_the_language_of_the_buyer(): void
+    {
+        $this->withoutVite();
+        $this->actingAs(User::factory()->create(['role' => Role::Agent]));
+        $buyer = ['name' => 'Sample Buyer', 'phone' => '0000 000 0000', 'type' => 'land'];
+
+        $this->get('/agent/buyer-requests/create')->assertSee('name="language"', false);
+        $this->post('/agent/buyer-requests', [...$buyer, 'language' => 'ar']);
+        $this->assertSame('ar', BuyerRequest::sole()->language);
+
+        $this->post('/agent/buyer-requests', [...$buyer, 'language' => 'xx'])->assertSessionHasErrors('language');
+        $this->assertSame(1, BuyerRequest::count());
     }
 
     public function test_if_telegram_fails_the_property_is_saved_and_the_buyer_is_not_told(): void

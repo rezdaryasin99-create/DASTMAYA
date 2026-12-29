@@ -15,13 +15,14 @@ class BuyerRequest extends Model
 
     protected $attributes = ['status' => 'active'];
 
-    protected $fillable = ['name', 'phone', 'type', 'area_id', 'min_size_m2', 'max_price'];
+    protected $fillable = ['name', 'phone', 'type', 'area_id', 'min_size_m2', 'max_price', 'language'];
 
     protected static function booted(): void
     {
         static::creating(function (BuyerRequest $buyerRequest) {
             $buyerRequest->telegram_token = Str::random(40);
-            $buyerRequest->language = app()->getLocale();
+            // The office chooses the language. On the website form, use the language of the page.
+            $buyerRequest->language ??= app()->getLocale();
         });
     }
 
