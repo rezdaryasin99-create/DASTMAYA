@@ -18,6 +18,7 @@
 - 29 December 2026: Claude wrote "More in this area" on the property page and the numbers on the Today page, with two tests. We chose these two from a list of ideas from Claude.
 - 29 December 2026: Rezdar had the idea to add "Near a mosque" to the features of a property. Claude wrote the code (`FeatureSeeder.php`).
 - 29 December 2026: Rezdar saw that "Wide street" does not say how many meters. Claude added the street width to a property: a migration, a form box, a rule and a test.
+- 29 December 2026: Rezdar did not like the login page and sent a picture of a style with diamond photos. Claude wrote the new page (`diamond-photos.blade.php`). Rezdar chose the light blue color and the picture of the house.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand
