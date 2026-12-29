@@ -15,6 +15,8 @@
 - 29 December 2026: Claude wrote `PhotoCleaner.php`, which saves photos without their GPS place, with two tests. We copied it, ran it and tested it.
 - 29 December 2026: Claude wrote the change that lets the online site use a secret demo password, with a test. We copied it, ran it and tested it.
 - 29 December 2026: Claude wrote the fixes for code review 2, with a test. We copied them, ran them and tested them.
+- 29 December 2026: Claude wrote "More in this area" on the property page and the numbers on the Today page, with two tests. We chose these two from a list of ideas from Claude.
+- 29 December 2026: Rezdar had the idea to add "Near a mosque" to the features of a property. Claude wrote the code (`FeatureSeeder.php`).
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand

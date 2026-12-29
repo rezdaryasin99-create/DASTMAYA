@@ -19,8 +19,7 @@ class PropertySeeder extends Seeder
     {
         $areas = Area::all();
 
-        $features = collect(['Corner', 'Wide street', 'Garage', 'Garden', 'Near a school', 'Near a park'])
-            ->map(fn ($name) => Feature::create(['name' => $name]));
+        $features = Feature::all();
 
         $owners = Owner::factory(8)->create();
         $agent = User::where('email', 'agent@example.com')->first();

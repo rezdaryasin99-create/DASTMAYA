@@ -133,6 +133,20 @@ class OfficeTest extends TestCase
         $this->assertSame(0, Property::count());
     }
 
+    public function test_the_today_page_counts_only_the_properties_of_the_agent(): void
+    {
+        $agent = User::factory()->agent()->create();
+        Property::factory(2)->create(['agent_id' => $agent->id]);
+        Property::factory()->create(['agent_id' => $agent->id, 'status' => 'sold']);
+        Property::factory()->create();
+
+        $this->actingAs($agent)->get('/dashboard')
+            ->assertViewHas('numbers', ['On the website' => 2, 'Sold' => 1, 'Buyers' => 0]);
+
+        $this->actingAs(User::factory()->admin()->create())->get('/dashboard')
+            ->assertViewHas('numbers', ['On the website' => 3, 'Sold' => 1, 'Buyers' => 0]);
+    }
+
     public function test_the_today_page_shows_old_offers_until_the_owner_answers(): void
     {
         $property = Property::factory()->create();

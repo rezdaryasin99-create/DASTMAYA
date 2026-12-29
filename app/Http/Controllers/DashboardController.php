@@ -23,8 +23,16 @@ class DashboardController extends Controller
             ->where('properties.status', 'available')
             ->whereNull('buyer_request_property.notified_at');
 
+        // An agent counts only their own properties. The admin counts all of them.
+        $properties = Property::when($user->hasRole(Role::Agent), fn ($query) => $query->where('agent_id', $user->id));
+
         return view('dashboard', [
             'isStaff' => true,
+            'numbers' => [
+                __('status.available') => (clone $properties)->where('status', 'available')->count(),
+                __('status.sold') => (clone $properties)->where('status', 'sold')->count(),
+                __('Buyers') => BuyerRequest::where('status', 'active')->count(),
+            ],
             'buyersToCall' => BuyerRequest::where('status', 'active')
                 ->whereHas('properties', $notTold)
                 ->with(['area', 'properties' => $notTold, 'properties.area'])

@@ -8,6 +8,15 @@
             <button type="submit" class="btn-quiet">{{ __('Log out') }}</button>
         </form>
     @else
+        <dl class="mt-6 grid max-w-2xl grid-cols-3 gap-3">
+            @foreach ($numbers as $label => $number)
+                <div class="flex flex-col-reverse justify-end rounded-lg bg-wash p-4">
+                    <dt>{{ $label }}</dt>
+                    <dd class="text-4xl font-bold text-accent">{{ $number }}</dd>
+                </div>
+            @endforeach
+        </dl>
+
         <div class="mt-8 grid items-start gap-10 lg:grid-cols-2">
             <section>
                 <h2 class="mb-3 text-xl font-semibold">{{ __('Call these buyers') }}</h2>
