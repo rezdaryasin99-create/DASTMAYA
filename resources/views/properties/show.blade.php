@@ -14,6 +14,9 @@
             <ul class="mt-8 grid gap-x-8 border-t border-line text-xl sm:grid-cols-2">
                 <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="size" class="size-8 text-accent" />{{ $property->sizeText() }}</li>
                 <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="place" class="size-8 text-accent" />{{ $property->area->label() }}</li>
+                @if ($property->street_width_m)
+                    <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="street" class="size-8 text-accent" />{{ __('Street: :width m', ['width' => $property->street_width_m]) }}</li>
+                @endif
                 @if ($property->type === 'house')
                     <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="bed" class="size-8 text-accent" />{{ __(':count rooms', ['count' => $property->bedrooms]) }}</li>
                     <li class="flex items-center gap-4 border-b border-line py-4"><x-icon name="bath" class="size-8 text-accent" />{{ __(':count bathrooms', ['count' => $property->bathrooms]) }}</li>

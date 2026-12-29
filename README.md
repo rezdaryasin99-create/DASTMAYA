@@ -78,7 +78,7 @@ erDiagram
     AREA { string name  string name_ku  string name_ar }
     FEATURE { string name }
     PROPERTY_IMAGE { int property_id  string path }
-    PROPERTY { int agent_id  int area_id  int owner_id  text description  string type  string address  int size_m2  int price  int bedrooms  int bathrooms  string status  datetime checked_at }
+    PROPERTY { int agent_id  int area_id  int owner_id  text description  string type  string address  int size_m2  int street_width_m  int price  int bedrooms  int bathrooms  string status  datetime checked_at }
     BUYER_REQUEST { string name  string phone  string type  int area_id  int min_size_m2  int max_price  string language  string status  string telegram_token  int telegram_chat_id }
 ```
 

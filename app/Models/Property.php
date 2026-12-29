@@ -19,7 +19,7 @@ class Property extends Model
 
     protected $fillable = [
         'description', 'type', 'area_id', 'owner_id', 'address',
-        'price', 'bedrooms', 'bathrooms', 'size_m2', 'status',
+        'price', 'bedrooms', 'bathrooms', 'size_m2', 'status', 'street_width_m',
     ];
 
     protected function casts(): array

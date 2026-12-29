@@ -101,6 +101,17 @@ class OfficeTest extends TestCase
         Storage::disk('public')->assertMissing($image->path);
     }
 
+    public function test_the_street_width_is_saved_and_shown(): void
+    {
+        $this->actingAs(User::factory()->agent()->create());
+
+        $this->post('/agent/properties', $this->form(['status' => 'available', 'street_width_m' => 12]))->assertSessionHasNoErrors();
+        $this->get('/properties/'.Property::sole()->id)->assertSee('Street: 12 m');
+
+        $this->post('/agent/properties', $this->form(['street_width_m' => 0]))->assertSessionHasErrors('street_width_m');
+        $this->post('/agent/properties', $this->form(['street_width_m' => '']))->assertSessionHasNoErrors();
+    }
+
     public function test_a_saved_photo_has_no_gps_place_and_is_not_on_its_side(): void
     {
         Storage::fake('public');

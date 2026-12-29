@@ -32,6 +32,8 @@
     "Telegram": "تێلیگرام",
     "Telegram is not set up yet. Add the bot name to the .env file, and call this buyer until then.": "تێلیگرام هێشتا ئامادە نەکراوە. ناوی بۆتەکە لە فایلی .env زیاد بکە، تا ئەو کاتە تەلەفۆن بۆ ئەم کڕیارە بکە.",
     "Size in m²": "ڕووبەر بە م²",
+    "Street width in meters (if you know it)": "پانی شەقام بە مەتر (ئەگەر دەیزانیت)",
+    "Street: :width m": "شەقام: :width مەتر",
     "Send this private link to the buyer. They open it and press Start.": "ئەم بەستەرە تایبەتە بۆ کڕیار بنێرە. با بیکاتەوە و Start دابگرێت.",
     "Search": "گەڕان",
     "Save property": "موڵک پاشەکەوت بکە",

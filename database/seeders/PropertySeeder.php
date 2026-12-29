@@ -40,6 +40,7 @@ class PropertySeeder extends Seeder
                 'area_id' => $area->id,
                 'owner_id' => $owners->random()->id,
                 'size_m2' => $size,
+                'street_width_m' => fake()->randomElement([10, 12, 15, 20]),
                 'price' => $size * $pricePerMeter,
                 'description' => $type === 'land'
                     ? 'زەوییەکی تەخت، ئامادەیە بۆ دروستکردن. ئەمە داتای نموونەیە.'

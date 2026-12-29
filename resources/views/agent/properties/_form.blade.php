@@ -16,6 +16,7 @@
     <x-area-select :areas="$areas" :empty="__('Choose an area')" :selected="$property->area_id" />
     <x-field name="address" :label="__('Address (only the office sees it)')" :value="$property->address" required />
     <x-field name="size_m2" :label="__('Size in m²')" type="number" min="1" :value="$property->size_m2" required />
+    <x-field name="street_width_m" :label="__('Street width in meters (if you know it)')" type="number" min="1" max="200" :value="$property->street_width_m" />
     <x-field name="price" :label="__('Price in $')" type="number" min="1" :value="$property->price" required />
     <x-field name="bedrooms" :label="__('Bedrooms (house only)')" type="number" min="0" :value="$property->bedrooms" />
     <x-field name="bathrooms" :label="__('Bathrooms (house only)')" type="number" min="0" :value="$property->bathrooms" />

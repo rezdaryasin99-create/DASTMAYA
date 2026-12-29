@@ -41,6 +41,7 @@ return [
         'owner_id' => 'المالك',
         'address' => 'العنوان',
         'size_m2' => 'المساحة',
+        'street_width_m' => 'عرض الشارع',
         'min_size_m2' => 'أصغر مساحة',
         'price' => 'السعر',
         'max_price' => 'أعلى سعر',

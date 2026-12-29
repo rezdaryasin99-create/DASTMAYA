@@ -32,6 +32,8 @@
     "Telegram": "تيليجرام",
     "Telegram is not set up yet. Add the bot name to the .env file, and call this buyer until then.": "لم يتم إعداد تيليجرام بعد. أضف اسم البوت إلى ملف .env، وحتى ذلك الوقت اتصل بهذا المشتري.",
     "Size in m²": "المساحة بالمتر المربع",
+    "Street width in meters (if you know it)": "عرض الشارع بالمتر (إذا كنت تعرفه)",
+    "Street: :width m": "الشارع: :width متر",
     "Send this private link to the buyer. They open it and press Start.": "أرسل هذا الرابط الخاص إلى المشتري ليفتحه ويضغط Start.",
     "Search": "بحث",
     "Save property": "حفظ العقار",

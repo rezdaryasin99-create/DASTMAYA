@@ -41,6 +41,7 @@ return [
         'owner_id' => 'خاوەن موڵک',
         'address' => 'ناونیشان',
         'size_m2' => 'ڕووبەر',
+        'street_width_m' => 'پانی شەقام',
         'min_size_m2' => 'کەمترین ڕووبەر',
         'price' => 'نرخ',
         'max_price' => 'بەرزترین نرخ',

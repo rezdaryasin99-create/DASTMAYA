@@ -15,6 +15,7 @@ return [
         'owner_id' => 'owner',
         'address' => 'address',
         'size_m2' => 'size',
+        'street_width_m' => 'street width',
         'min_size_m2' => 'smallest size',
         'price' => 'price',
         'max_price' => 'highest price',

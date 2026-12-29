@@ -23,6 +23,7 @@ class StorePropertyRequest extends FormRequest
             'owner_id' => ['required', 'integer', 'exists:owners,id'],
             'address' => ['required', 'string', 'max:255'],
             'size_m2' => ['required', 'integer', 'min:1', 'max:4000000000'],
+            'street_width_m' => ['nullable', 'integer', 'between:1,200'],
             'price' => ['required', 'integer', 'min:1', 'max:4000000000'],
             'bedrooms' => ['nullable', 'required_if:type,house', 'prohibited_if:type,land', 'integer', 'between:0,50'],
             'bathrooms' => ['nullable', 'required_if:type,house', 'prohibited_if:type,land', 'integer', 'between:0,50'],
