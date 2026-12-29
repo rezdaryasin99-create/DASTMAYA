@@ -131,6 +131,7 @@
     "Garden": "حديقة",
     "Near a school": "قرب مدرسة",
     "Near a park": "قرب حديقة عامة",
+    "Near a mosque": "قرب مسجد",
     "Property saved.": "تم حفظ العقار.",
     "Property archived.": "تمت أرشفة العقار.",
     "Property :id is saved.": "تم حفظ العقار رقم :id.",
@@ -206,5 +207,6 @@
     "Write what you want. We tell you on Telegram when we have it.": "اكتب ماذا تريد. نخبرك على تيليجرام عندما يتوفر.",
     "Call us or come to our office.": "اتصل بنا أو تعال إلى مكتبنا.",
     "Our office": "مكتبنا",
+    "More in :area": "عقارات أخرى في :area",
     "Are you looking for land or a house?": "هل تبحث عن أرض أو بيت؟"
 }

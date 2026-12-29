@@ -131,6 +131,7 @@
     "Garden": "باخچە",
     "Near a school": "نزیک قوتابخانە",
     "Near a park": "نزیک پارک",
+    "Near a mosque": "نزیک مزگەوت",
     "Property saved.": "موڵک پاشەکەوت کرا.",
     "Property archived.": "موڵک ئەرشیف کرا.",
     "Property :id is saved.": "موڵکی ژمارە :id پاشەکەوت کرا.",
@@ -206,5 +207,6 @@
     "Write what you want. We tell you on Telegram when we have it.": "چیت دەوێت بۆمان بنووسە. کە هەمانبوو، لە تێلیگرام پێت دەڵێین.",
     "Call us or come to our office.": "تەلەفۆنمان بۆ بکە یان وەرە نووسینگەکەمان.",
     "Our office": "نووسینگەکەمان",
+    "More in :area": "موڵکی تر لە :area",
     "Are you looking for land or a house?": "بەدوای زەوی یان خانوودا دەگەڕێیت؟"
 }

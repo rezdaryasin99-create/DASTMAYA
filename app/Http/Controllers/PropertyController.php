@@ -31,6 +31,16 @@ class PropertyController extends Controller
 
         $property->load('area', 'features', 'images');
 
-        return view('properties.show', ['property' => $property]);
+        // Up to 3 other properties in the same area. The same type (land or house) comes first.
+        $similar = Property::with('area', 'images')
+            ->where('status', 'available')
+            ->where('area_id', $property->area_id)
+            ->whereKeyNot($property->id)
+            ->orderByRaw('type = ? desc', [$property->type])
+            ->latest('id')
+            ->take(3)
+            ->get();
+
+        return view('properties.show', ['property' => $property, 'similar' => $similar]);
     }
 }

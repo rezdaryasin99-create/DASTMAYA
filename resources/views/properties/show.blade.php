@@ -34,4 +34,15 @@
             <p class="mt-5 text-lg">{{ __('Our office: :address', ['address' => __(config('dastpak.address'))]) }}</p>
         </section>
     </div>
+
+    @if ($similar->isNotEmpty())
+        <section class="mt-14 border-t border-line pt-8">
+            <h2 class="text-3xl font-bold">{{ __('More in :area', ['area' => $property->area->label()]) }}</h2>
+            <div class="mt-5 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($similar as $other)
+                    <x-property-card :property="$other" />
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-layout>

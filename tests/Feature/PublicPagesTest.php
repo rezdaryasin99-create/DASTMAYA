@@ -34,6 +34,19 @@ class PublicPagesTest extends TestCase
         $this->get("/properties/{$property->id}")->assertNotFound();
     }
 
+    public function test_a_property_page_shows_others_in_the_same_area(): void
+    {
+        $property = Property::factory()->create();
+        Property::factory()->create(['area_id' => $property->area_id, 'price' => 71000]);
+        Property::factory()->create(['area_id' => $property->area_id, 'price' => 72000, 'status' => 'sold']);
+        Property::factory()->create(['price' => 73000]);
+
+        $this->get("/properties/{$property->id}")
+            ->assertSee('$71,000')
+            ->assertDontSee('$72,000')
+            ->assertDontSee('$73,000');
+    }
+
     public function test_the_owner_and_the_address_stay_private(): void
     {
         $property = Property::factory()->create(['address' => 'Secret Street 5']);
