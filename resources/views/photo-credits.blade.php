@@ -8,5 +8,5 @@
             <li class="mb-3 break-inside-avoid"><a href="{{ $photo['url'] }}" class="link">{{ $photo['title'] }}</a>, {{ $photo['author'] }}</li>
         @endforeach
     </ul>
-    <p dir="ltr" class="mt-6">All photos: <a href="https://creativecommons.org/licenses/by/2.0/" class="link">CC BY 2.0</a>, from Flickr through Open Images. We cut them to size.</p>
+    <p dir="ltr" class="mt-6">The house on the home page is our own photo. All other photos: <a href="https://creativecommons.org/licenses/by/2.0/" class="link">CC BY 2.0</a>, from Flickr through Open Images. We cut them to size.</p>
 </x-layout>
