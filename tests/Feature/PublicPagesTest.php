@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Area;
 use App\Models\Property;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -106,12 +107,19 @@ class PublicPagesTest extends TestCase
 
     public function test_the_menu_opens_every_page(): void
     {
-        foreach (['/', '/properties', '/contact'] as $page) {
+        foreach (['/', '/properties', '/about', '/contact'] as $page) {
             $this->get($page)
                 ->assertOk()
-                ->assertSeeInOrder(['Home', 'Properties', 'Contact us'])
+                ->assertSeeInOrder(['Home', 'Properties', 'About us', 'Contact us'])
                 ->assertSee('aria-current="page"', false);
         }
+    }
+
+    public function test_the_about_page_shows_the_areas_from_the_database(): void
+    {
+        Area::factory()->create(['name' => 'Sample Area']);
+
+        $this->get('/about')->assertOk()->assertSee('Our promise')->assertSee('Sample Area');
     }
 
     public function test_the_contact_page_shows_the_office_details_from_the_settings(): void

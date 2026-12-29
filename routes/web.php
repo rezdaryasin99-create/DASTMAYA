@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AboutController;
 use App\Http\Controllers\Admin\AreaController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Agent;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 // Pages for everyone
 Route::get('/', HomeController::class)->name('home');
 Route::resource('properties', PropertyController::class)->only(['index', 'show']);
+Route::get('/about', AboutController::class)->name('about');
 Route::view('/contact', 'contact')->name('contact');
 Route::view('/photo-credits', 'photo-credits')->name('photo-credits');
 

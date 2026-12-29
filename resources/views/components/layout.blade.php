@@ -19,6 +19,7 @@
             <nav aria-label="{{ __('Menu') }}" class="order-last flex w-full justify-between lg:order-none lg:me-auto lg:w-auto lg:gap-8 lg:self-stretch lg:*:content-center">
                 <x-menu-link route="home">{{ __('Home') }}</x-menu-link>
                 <x-menu-link route="properties.index">{{ __('Properties') }}</x-menu-link>
+                <x-menu-link route="about">{{ __('About us') }}</x-menu-link>
                 <x-menu-link route="contact">{{ __('Contact us') }}</x-menu-link>
             </nav>
 
