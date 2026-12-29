@@ -14,7 +14,13 @@ A website for DASTPAK, a real estate office at 32 Park, Erbil, that buys and sel
 
 ## Interview and feedback notes
 
-(Write your real notes here.)
+We asked the client, the owner of DASTPAK, three questions. Rezdar wrote down the answers on 29 December 2026.
+
+| Question | Answer |
+| --- | --- |
+| What was hard in the office before? | The stickers. Every offer from an owner was written on a sticker. |
+| What do you like in the website? | The Telegram message that tells a buyer when a property fits. |
+| What do you want to change? | Nothing. The client said the website is nice. |
 
 ## Setup
 
@@ -75,4 +81,9 @@ erDiagram
 
 ## Who built what
 
-(Write the real names and parts here. The use of AI is in AI_LOG.md.)
+| Student | Parts |
+| --- | --- |
+| Rezdar Yasin Aziz | Login and roles, database, first design and three languages, owner and area pages, property board, buyer matching, Telegram messages, Today page |
+| Balla Salar Kamal | Home page, search and property pages, photos, the form for visitors, menu and contact page, logo, new login page design |
+
+Claude (AI) wrote most of the code. We copied each part, ran it, tested it and committed it. The details, and what we changed by hand, are in `AI_LOG.md`.
