@@ -101,6 +101,38 @@ class OfficeTest extends TestCase
         Storage::disk('public')->assertMissing($image->path);
     }
 
+    public function test_a_saved_photo_has_no_gps_place_and_is_not_on_its_side(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->agent()->create());
+
+        // A small photo like a phone makes: turned to the side (6), with a GPS part.
+        ob_start();
+        imagejpeg(imagecreatetruecolor(20, 10));
+        $jpeg = ob_get_clean();
+        $details = "Exif\0\0II*\0".pack('Vv', 8, 2).pack('vvVV', 0x0112, 3, 1, 6).pack('vvVV', 0x8825, 4, 1, 38)
+            .pack('Vv', 0, 1).pack('vvV', 1, 2, 2)."N\0\0\0".pack('V', 0);
+        $jpeg = substr($jpeg, 0, 2)."\xFF\xE1".pack('n', strlen($details) + 2).$details.substr($jpeg, 2);
+        $this->assertSame('N', exif_read_data('data://image/jpeg;base64,'.base64_encode($jpeg))['GPSLatitudeRef']);
+
+        $photo = UploadedFile::fake()->createWithContent('house.jpg', $jpeg);
+        $this->post('/agent/properties', $this->form(['photos' => [$photo]]))->assertSessionHasNoErrors();
+
+        $saved = Storage::disk('public')->get(Property::first()->images()->first()->path);
+        $this->assertStringNotContainsString('Exif', $saved);
+        $this->assertSame([10, 20], array_slice(getimagesizefromstring($saved), 0, 2));
+    }
+
+    public function test_a_broken_photo_stops_the_form(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->agent()->create());
+
+        $photo = UploadedFile::fake()->createWithContent('house.jpg', "\xFF\xD8\xFF\xE0\x00\x10JFIF broken");
+        $this->post('/agent/properties', $this->form(['photos' => [$photo]]))->assertSessionHasErrors('photos');
+        $this->assertSame(0, Property::count());
+    }
+
     public function test_the_today_page_shows_old_offers_until_the_owner_answers(): void
     {
         $property = Property::factory()->create();

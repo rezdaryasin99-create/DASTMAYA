@@ -24,7 +24,7 @@ We asked the client, the owner of DASTPAK, three questions. Rezdar wrote down th
 
 ## Setup
 
-You need PHP 8.3 or newer, Composer, Node.js and MySQL.
+You need PHP 8.3 or newer (with the `gd` and `exif` extensions), Composer, Node.js and MySQL.
 
 1. `git clone` this repository and open its folder.
 2. `composer install`

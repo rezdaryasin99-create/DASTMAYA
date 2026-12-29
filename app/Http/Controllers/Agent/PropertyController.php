@@ -11,6 +11,7 @@ use App\Models\Feature;
 use App\Models\Owner;
 use App\Models\Property;
 use App\Services\BuyerMatcher;
+use App\Services\PhotoCleaner;
 use App\Services\TelegramAlerts;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -45,12 +46,13 @@ class PropertyController extends Controller
         ]);
     }
 
-    public function store(StorePropertyRequest $request, BuyerMatcher $matcher, TelegramAlerts $alerts): RedirectResponse
+    public function store(StorePropertyRequest $request, BuyerMatcher $matcher, TelegramAlerts $alerts, PhotoCleaner $cleaner): RedirectResponse
     {
         $data = $request->validated();
+        $photos = $this->cleanPhotos($request, $cleaner);
         $property = $request->user()->properties()->create(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
-        $this->savePhotos($request, $property);
+        $property->images()->createMany($photos);
         $matcher->matchProperty($property);
         $alerts->sendForProperty($property);
 
@@ -64,12 +66,13 @@ class PropertyController extends Controller
         return view('agent.properties.edit', ['property' => $property, ...$this->lists()]);
     }
 
-    public function update(UpdatePropertyRequest $request, Property $property, BuyerMatcher $matcher, TelegramAlerts $alerts): RedirectResponse
+    public function update(UpdatePropertyRequest $request, Property $property, BuyerMatcher $matcher, TelegramAlerts $alerts, PhotoCleaner $cleaner): RedirectResponse
     {
         $data = $request->validated();
+        $photos = $this->cleanPhotos($request, $cleaner);
         $property->update(Arr::except($data, ['features', 'photos']));
         $property->features()->sync($data['features'] ?? []);
-        $this->savePhotos($request, $property);
+        $property->images()->createMany($photos);
         $matcher->matchProperty($property);
         $alerts->sendForProperty($property);
 
@@ -97,10 +100,9 @@ class PropertyController extends Controller
         ];
     }
 
-    private function savePhotos(StorePropertyRequest $request, Property $property): void
+    /** Save every photo without its GPS place. This runs first, so a broken photo stops the form before the property is saved. */
+    private function cleanPhotos(StorePropertyRequest $request, PhotoCleaner $cleaner): array
     {
-        foreach ($request->file('photos', []) as $photo) {
-            $property->images()->create(['path' => $photo->store('properties', 'public')]);
-        }
+        return array_map(fn ($photo) => ['path' => $cleaner->save($photo)], $request->file('photos', []));
     }
 }

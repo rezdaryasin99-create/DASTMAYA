@@ -12,6 +12,7 @@
 - 25 to 27 December 2026: Claude wrote the code for the design, the three languages, the property board, photos, buyer matching, Telegram messages, the Today page, the menu, the four areas and the logo. We copied each part, ran it, tested it and committed it.
 - 28 December 2026: Claude wrote the new login page design. Rezdar said no to the first design and sent a picture of the style we wanted.
 - 29 December 2026: Claude wrote the language choice in the office form for a new buyer, with a test. We copied it, ran it and tested it.
+- 29 December 2026: Claude wrote `PhotoCleaner.php`, which saves photos without their GPS place, with two tests. We copied it, ran it and tested it.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand
@@ -33,6 +34,7 @@ Claude reviewed the code on 27 December 2026 and found 6 problems.
 2. The login and the buyer form shared one counter for too many tries, so 5 forms from the office Wi-Fi could block the login for up to a minute. Accepted, because now 5 buyers can send the form from the same Wi-Fi, and I can still log in normally and see their requests.
 3. The phone box accepted any word, like "hello". We first wanted to reject this, then accepted it, because a phone must be numbers, not text.
 4. When the office added a buyer, the site saved the language of the office page, so an Arabic buyer could get Telegram messages in Kurdish. Accepted, because the buyer may not understand Kurdish or English. Now the office chooses the language of the buyer.
+5. Phones write the GPS place inside a photo, so a visitor could download a photo and find the address that only the office should see. Accepted, because the house of the owner must stay private and safe, and buyers must not skip the office and go to the owner.
 
 ## Code review 2
 
