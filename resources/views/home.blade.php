@@ -1,4 +1,4 @@
-<x-layout :title="__('DASTPAK, land and houses in Erbil')">
+<x-layout :title="__('DASTMAYA, land and houses in Erbil')">
     <x-slot:hero>
         <section class="relative overflow-hidden bg-ink text-white">
             <img src="{{ asset('images/erbil.jpg') }}" alt="" class="absolute inset-0 size-full object-cover">

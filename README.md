@@ -1,6 +1,6 @@
-# DASTPAK
+# DASTMAYA
 
-A website for DASTPAK, a real estate office at 32 Park, Erbil, that buys and sells land and houses. It is built with Laravel and Blade, in Kurdish (Sorani), English and Arabic.
+A website for DASTMAYA, a real estate office at 32 Park, Erbil, that buys and sells land and houses. It is built with Laravel and Blade, in Kurdish (Sorani), English and Arabic.
 
 ## The client and the problems
 
@@ -14,7 +14,7 @@ A website for DASTPAK, a real estate office at 32 Park, Erbil, that buys and sel
 
 ## Interview and feedback notes
 
-We asked the client, the owner of DASTPAK, three questions. Rezdar wrote down the answers on 29 December 2026.
+We asked the client, the owner of DASTMAYA, three questions. Rezdar wrote down the answers on 29 December 2026.
 
 | Question | Answer |
 | --- | --- |

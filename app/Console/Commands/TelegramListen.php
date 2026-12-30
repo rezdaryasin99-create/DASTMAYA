@@ -51,7 +51,7 @@ class TelegramListen extends Command
             ->first();
 
         if (! $buyerRequest || ($buyerRequest->telegram_chat_id && $buyerRequest->telegram_chat_id !== $chatId)) {
-            $telegram->send($chatId, 'This link does not work. Please ask the DASTPAK office for a new one.');
+            $telegram->send($chatId, 'This link does not work. Please ask the DASTMAYA office for a new one.');
 
             return;
         }
@@ -59,7 +59,7 @@ class TelegramListen extends Command
         $buyerRequest->telegram_chat_id = $chatId;
         $buyerRequest->save();
 
-        $telegram->send($chatId, __('You are connected. DASTPAK will message you here when a property fits your request.', [], $buyerRequest->language));
+        $telegram->send($chatId, __('You are connected. DASTMAYA will message you here when a property fits your request.', [], $buyerRequest->language));
         $alerts->sendForRequest($buyerRequest);
         $this->info("Connected buyer request {$buyerRequest->id}.");
     }

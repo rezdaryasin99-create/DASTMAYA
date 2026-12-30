@@ -1,4 +1,4 @@
-@props(['title' => 'DASTPAK'])
+@props(['title' => 'DASTMAYA'])
 
 @php($isStaff = auth()->user()?->hasRole(App\Enums\Role::Agent, App\Enums\Role::Admin))
 

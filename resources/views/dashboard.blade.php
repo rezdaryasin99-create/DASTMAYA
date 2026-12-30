@@ -2,7 +2,7 @@
     <h1 class="page-title">{{ __('Welcome, :name', ['name' => auth()->user()->name]) }}</h1>
 
     @if (! $isStaff)
-        <p class="mt-2">{{ __('This account has no office pages. Ask the admin if you work at DASTPAK.') }}</p>
+        <p class="mt-2">{{ __('This account has no office pages. Ask the admin if you work at DASTMAYA.') }}</p>
                 <form method="POST" action="{{ route('logout') }}" class="mt-8">
             @csrf
             <button type="submit" class="btn-quiet">{{ __('Log out') }}</button>

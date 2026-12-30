@@ -8,7 +8,7 @@
 /* The site has one light look, also on computers set to dark mode. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* DASTPAK colors. Change a color here and it changes on every page. */
+/* DASTMAYA colors. Change a color here and it changes on every page. */
 @theme {
     --font-sans: 'Readex Pro Variable', ui-sans-serif, system-ui, sans-serif;
 

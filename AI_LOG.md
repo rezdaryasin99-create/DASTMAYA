@@ -21,6 +21,7 @@
 - 29 December 2026: Rezdar did not like the login page and sent a picture of a style with diamond photos. Claude wrote the new page (`diamond-photos.blade.php`). Rezdar chose the light blue color and the picture of the house.
 - 29 December 2026: Rezdar asked for an About us page and told Claude what to say about the office. Claude corrected the English, added the part "How we help you", translated it and wrote the page, with a test.
 - 29 December 2026: Rezdar gave the place of the office (opposite Italian Village 1) and the Google Maps link. Claude added them to the contact page and the footer.
+- 30 December 2026: Rezdar said the real name of the office is DASTMAYA. Claude changed the name on the pages, the logo, the Telegram messages and the README. The database, the settings file and the project folder are still called `dastpak`, because visitors do not see them.
 - Claude helped us write this log and the README.
 
 ## What we wrote or changed by hand

@@ -48,7 +48,7 @@ class TelegramAlerts
             __('Hello :name, a new property fits your request.', ['name' => $buyerRequest->name]),
             $property->title(),
             $property->sizeText().', '.$property->priceText(),
-            __('Contact DASTPAK and say property number :id.', ['id' => $property->id]),
+            __('Contact DASTMAYA and say property number :id.', ['id' => $property->id]),
         ]));
 
         if ($this->telegram->send($buyerRequest->telegram_chat_id, $text)) {
