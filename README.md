@@ -41,10 +41,10 @@ For photos up to 4 MB, open `php.ini` (`php --ini` shows where it is) and set `u
 
 Optional lines in `.env`:
 
-- `DASTPAK_CONTACT_NAME` and `DASTPAK_PHONE` show the office contact on every page.
+- `DASTMAYA_CONTACT_NAME` and `DASTMAYA_PHONE` show the office contact on every page.
 - `TELEGRAM_BOT_TOKEN` and `TELEGRAM_BOT_USERNAME` come from @BotFather in Telegram. To connect buyers, keep `php artisan telegram:listen` running.
 - `DEMO_PASSWORD` is the password of the demo accounts. Without this line it is `password`. If the site goes online, put a long secret password here before you run the seeder, and also set `APP_ENV=production` and `APP_DEBUG=false`.
-- `DASTPAK_LANGUAGE` is the first language: `ckb` (Kurdish), `en` or `ar`. Without this line it is Kurdish.
+- `DASTMAYA_LANGUAGE` is the first language: `ckb` (Kurdish), `en` or `ar`. Without this line it is Kurdish.
 
 Run the tests with `php artisan test`. They use a separate database in memory and never send a real message.
 
