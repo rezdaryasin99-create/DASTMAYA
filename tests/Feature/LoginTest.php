@@ -13,7 +13,7 @@ class LoginTest extends TestCase
 
     public function test_the_demo_password_can_be_changed_for_the_online_site(): void
     {
-        config(['dastpak.demo_password' => 'a-long-secret-one']);
+        config(['dastmaya.demo_password' => 'a-long-secret-one']);
         $this->seed(UserSeeder::class);
 
         $this->post('/login', ['email' => 'admin@example.com', 'password' => 'password']);

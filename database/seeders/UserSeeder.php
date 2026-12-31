@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $password = config('dastpak.demo_password');
+        $password = config('dastmaya.demo_password');
 
         User::factory()->admin()->create([
             'name' => 'Demo Admin',

@@ -23,7 +23,7 @@ class StoreBuyerRequestRequest extends FormRequest
             'area_id' => ['nullable', 'integer', 'exists:areas,id'],
             'min_size_m2' => ['nullable', 'integer', 'min:1', 'max:4000000000'],
             'max_price' => ['nullable', 'integer', 'min:1', 'max:4000000000'],
-            'language' => ['nullable', Rule::in(array_keys(config('dastpak.languages')))],
+            'language' => ['nullable', Rule::in(array_keys(config('dastmaya.languages')))],
         ];
     }
 }

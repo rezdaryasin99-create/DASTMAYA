@@ -50,7 +50,7 @@
         <section class="mx-auto grid w-full max-w-6xl items-center gap-x-12 gap-y-6 px-4 py-14 lg:grid-cols-2">
             <div>
                 <h2 class="text-4xl font-bold">{{ __('Do you want to sell?') }}</h2>
-                <p class="mt-3 text-2xl leading-relaxed">{{ __('Call us or come to our office: :address', ['address' => __(config('dastpak.address'))]) }}</p>
+                <p class="mt-3 text-2xl leading-relaxed">{{ __('Call us or come to our office: :address', ['address' => __(config('dastmaya.address'))]) }}</p>
                 <x-call-button class="mt-6 py-4 text-xl" />
             </div>
             <img src="{{ asset('images/citadel.jpg') }}" alt="{{ __('The citadel of Erbil') }}" loading="lazy" class="w-full rounded-lg">

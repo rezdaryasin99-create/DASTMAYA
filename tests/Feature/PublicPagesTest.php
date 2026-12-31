@@ -100,7 +100,7 @@ class PublicPagesTest extends TestCase
 
     public function test_a_new_visitor_sees_kurdish_first(): void
     {
-        config(['dastpak.first_language' => 'ckb']);
+        config(['dastmaya.first_language' => 'ckb']);
 
         $this->get('/')->assertSee('lang="ckb"', false)->assertSee('دەتەوێت چی بکڕیت؟')->assertSee('32 پارک، هەولێر');
     }
@@ -124,9 +124,9 @@ class PublicPagesTest extends TestCase
 
     public function test_the_contact_page_shows_the_office_details_from_the_settings(): void
     {
-        config(['dastpak.contact_name' => 'Sample Name', 'dastpak.phone' => '0000 000 0000']);
+        config(['dastmaya.contact_name' => 'Sample Name', 'dastmaya.phone' => '0000 000 0000']);
 
-        $this->get('/contact')->assertSee('Sample Name')->assertSee('0000 000 0000')->assertSee('Opposite Italian Village 1')->assertSee(config('dastpak.map_url'));
+        $this->get('/contact')->assertSee('Sample Name')->assertSee('0000 000 0000')->assertSee('Opposite Italian Village 1')->assertSee(config('dastmaya.map_url'));
     }
 
     public function test_every_text_is_in_all_languages(): void

@@ -26,7 +26,7 @@ Route::post('/tell-us', [WebsiteRequestController::class, 'store'])
 Route::get('/tell-us/saved', [WebsiteRequestController::class, 'saved'])->name('website-requests.saved');
 
 Route::get('/language/{language}', LanguageController::class)
-    ->whereIn('language', array_keys(config('dastpak.languages')))
+    ->whereIn('language', array_keys(config('dastmaya.languages')))
     ->name('language');
 
 Route::middleware('guest')->group(function () {

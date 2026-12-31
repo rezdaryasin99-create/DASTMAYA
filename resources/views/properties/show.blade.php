@@ -34,7 +34,7 @@
             <p class="mt-2 text-xl">{{ __('Call us and say this number:') }}</p>
             <p class="arch mx-auto my-5 flex h-36 w-28 items-center justify-center bg-white pt-6 text-5xl font-bold text-accent">{{ $property->id }}</p>
             <x-call-button class="w-full py-4" />
-            <p class="mt-5 text-lg">{{ __('Our office: :address', ['address' => __(config('dastpak.address'))]) }}</p>
+            <p class="mt-5 text-lg">{{ __('Our office: :address', ['address' => __(config('dastmaya.address'))]) }}</p>
         </section>
     </div>
 

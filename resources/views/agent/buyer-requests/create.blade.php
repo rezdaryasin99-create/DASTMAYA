@@ -7,7 +7,7 @@
         <div>
             <label for="language" class="mb-1 block font-medium">{{ __('Language') }}</label>
             <select id="language" name="language" class="input">
-                @foreach (config('dastpak.languages') as $code => $language)
+                @foreach (config('dastmaya.languages') as $code => $language)
                     <option value="{{ $code }}" @selected(old('language', app()->getLocale()) === $code)>{{ $language['name'] }}</option>
                 @endforeach
             </select>

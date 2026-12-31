@@ -11,7 +11,7 @@ class SetLanguage
     /** Use the language this visitor chose. Without a choice, use the first language. */
     public function handle(Request $request, Closure $next): Response
     {
-        app()->setLocale($request->session()->get('language', config('dastpak.first_language')));
+        app()->setLocale($request->session()->get('language', config('dastmaya.first_language')));
 
         return $next($request);
     }
