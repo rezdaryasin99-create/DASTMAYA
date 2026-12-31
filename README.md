@@ -30,7 +30,7 @@ You need PHP 8.3 or newer (with the `gd` and `exif` extensions), Composer, Node.
 2. `composer install`
 3. `npm install`
 4. Copy `.env.example` to `.env`, and write your MySQL details in it.
-5. Make an empty MySQL database called `dastpak`.
+5. Make an empty MySQL database called `dastmaya`.
 6. `php artisan key:generate`
 7. `php artisan migrate --seed`
 8. `php artisan storage:link`
