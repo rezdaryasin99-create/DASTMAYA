@@ -75,6 +75,13 @@ class PublicPagesTest extends TestCase
         $this->get('/properties?max_price=abc')->assertSessionHasErrors('max_price');
     }
 
+    public function test_a_search_with_a_list_in_the_address_does_not_break_the_page(): void
+    {
+        foreach (['type', 'area_id', 'min_size_m2', 'max_price'] as $filter) {
+            $this->followingRedirects()->get("/properties?{$filter}[]=x")->assertOk();
+        }
+    }
+
     public function test_the_language_changes_and_kurdish_reads_from_right_to_left(): void
     {
         $this->from('/properties')->get('/language/ckb')->assertRedirect('/properties');

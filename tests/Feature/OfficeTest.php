@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Area;
+use App\Models\Feature;
 use App\Models\Owner;
 use App\Models\Property;
 use App\Models\User;
@@ -168,6 +169,36 @@ class OfficeTest extends TestCase
         $this->get('/dashboard')->assertSee($property->owner->phone);
         $this->patch("/agent/properties/{$property->id}/check");
         $this->get('/dashboard')->assertDontSee($property->owner->phone);
+    }
+
+    public function test_deleting_a_shared_photo_keeps_the_file_for_the_other_property(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('sample/house-1.jpg', 'photo');
+        [$first, $second] = Property::factory(2)->create();
+        $firstImage = $first->images()->create(['path' => 'sample/house-1.jpg']);
+        $secondImage = $second->images()->create(['path' => 'sample/house-1.jpg']);
+        $this->actingAs(User::factory()->admin()->create());
+
+        $this->delete("/agent/property-images/{$firstImage->id}");
+        $this->assertModelMissing($firstImage);
+        Storage::disk('public')->assertExists('sample/house-1.jpg');
+
+        $this->delete("/agent/property-images/{$secondImage->id}");
+        Storage::disk('public')->assertMissing('sample/house-1.jpg');
+    }
+
+    public function test_features_stay_unchecked_after_an_error_in_the_form(): void
+    {
+        $property = Property::factory()->create();
+        $property->features()->attach(Feature::create(['name' => 'Garage']));
+        $page = "/agent/properties/{$property->id}/edit";
+        $this->actingAs($property->agent);
+
+        $this->assertMatchesRegularExpression('/name="features\[\]"[^>]*checked/', $this->get($page)->getContent());
+
+        $this->from($page)->put("/agent/properties/{$property->id}", $this->form(['price' => 0]))->assertRedirect($page);
+        $this->assertDoesNotMatchRegularExpression('/name="features\[\]"[^>]*checked/', $this->get($page)->getContent());
     }
 
     private function form(array $changes = []): array

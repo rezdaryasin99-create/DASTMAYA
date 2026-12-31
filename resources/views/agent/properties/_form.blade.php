@@ -29,11 +29,13 @@
 
     <fieldset class="sm:col-span-2">
         <legend class="mb-1 font-medium">{{ __('Features') }}</legend>
+        {{-- A browser does not send empty checkboxes. So after an error, no "features" means that nothing was checked. --}}
+        @php($checked = session()->hasOldInput() ? (array) old('features', []) : $property->features->modelKeys())
         <div class="flex flex-wrap gap-x-6 gap-y-2">
             @foreach ($features as $feature)
                 <label class="flex items-center gap-2">
                     <input type="checkbox" name="features[]" value="{{ $feature->id }}" class="size-5 accent-accent"
-                           @checked(in_array($feature->id, old('features', $property->features->modelKeys())))>
+                           @checked(in_array($feature->id, $checked))>
                     {{ __($feature->name) }}
                 </label>
             @endforeach

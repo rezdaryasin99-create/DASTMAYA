@@ -14,8 +14,12 @@ class PropertyImageController extends Controller
     {
         Gate::authorize('update', $propertyImage->property);
 
-        Storage::disk('public')->delete($propertyImage->path);
         $propertyImage->delete();
+
+        // The sample photos are used by more than one property. Delete the file only when nobody uses it.
+        if (PropertyImage::where('path', $propertyImage->path)->doesntExist()) {
+            Storage::disk('public')->delete($propertyImage->path);
+        }
 
         return back()->with('success', __('Photo deleted.'));
     }
